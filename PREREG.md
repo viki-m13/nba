@@ -63,3 +63,11 @@ Combinations of these are allowed; they are chosen on DEV only.
 ## Honesty rules
 - Every number is computed from real prints; hand-check 3 trades per family against raw rows.
 - Any deviation from this document is written in DEVIATIONS.md with date and reason, before results.
+
+## Addendum 2026-12-09 (before any market statistic): compounding target
+The user added a target of **≥ 20 % average daily bankroll growth**. It will be reported on HOLD with a
+capacity-aware compounding simulation: start bankrolls $100 / $1,000 / $10,000; each signal stakes
+min(f · bankroll, the real printed size available at ≤ limit, ≤ 50 % of each print); f chosen on DEV/VAL
+only; result = geometric mean daily growth over HOLD game days, plus the bankroll at which order-book
+capacity, not the edge, becomes the limit. 20 %/day compounds to ×38 per 20 game days, so it is checked
+against real book depth, not assumed.
