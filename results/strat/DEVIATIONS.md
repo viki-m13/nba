@@ -31,3 +31,26 @@ Dated 2026-12-10. DEV exploration had already been run when this file was writte
    with DEV max drawdown >= -25 % at $1k and >= -35 % at $100); the 0.25 cap is a tail-risk cap (one full-stake loss must not cost > 25 % of equity) because DEV contains too few losses to measure tail risk.
 10. **Model p0 / pre_total** are the Elo-based stand-ins from the ESPN corpus, not Polymarket's pregame price (S4 market-anchored variant not adopted: the mid-range model-vs-market grid G3 showed no edge to anchor).
 11. **Market types that exist only in HOLD** (quarters, team totals, steals, threes, blocks) are not developed or used. Player-prop markets are tested in DEV only for the model-free "already over the line" state (G6) and are not in any frozen config (priced at 0.99 within seconds; no edge after 1c).
+
+---
+## Integrity addendum (written 2026-12-10, after the coordinator's query): code changed after the first VAL run
+
+The first VAL run (run_val.py VAL) wrote VAL_tables.md at 02:35:55.  Afterwards, and BEFORE any VAL number was used for a decision,
+the following edits were made (reconstructed from the session transcript, not only from memory):
+
+1. `states.py` (02:36:25): `p_over_from_dist` rewritten to process rows in chunks of 500k (memory bound; the full gather of the quantile
+   matrix was killing/slowing the process for the large HOLD-scale panels).  Pure refactor, same formula.  Checked on the DEV panel at the time
+   (new panel vs cached panel: max |dp| and exact-flag mismatches compared; result: identical).
+2. `evalfrozen.py` (02:36:25): `evaluate(..., overrides=None)` added; `cfg = {**cfg, **(overrides or {})}`.  Default None = no change.  Needed so
+   HOLD can set `market_fee=True`.
+3. `common.py` (02:36:56): `load_fills(market_ids, months=None)`; default still FILL_MONTHS.  Needed by the HOLD loader / DEV selftest.
+4. `run_hold.py` written (02:37).  Not run on HOLD.
+5. `run_dev.py` was re-run at the end (DEV_tables.md 02:40, and again after the cleanup); DEV numbers identical to the pre-VAL ones.
+No config parameter (types, p_min, edge, d, ttl, cap, f) was changed after VAL.  The exploration scripts (explore*.py, scan.py) that read the
+older DEV+VAL combined caches were moved out of the repo *(they were used for exploration during design; that cache held DEV and VAL rows, so I cannot prove from files alone that no exploration scan touched VAL rows; to my recollection the scans were restricted to DEV game dates, and the frozen-config parameters were chosen from the DEV-only run_dev.py grids. The grid search that counts toward n_configs is the DEV-only run_dev.py).*
+
+VAL re-run check (requested by coordinator): VAL_tables.md was backed up to VAL_tables_first_run.md (and val_headline.json to
+val_headline_first_run.json); all VAL caches (markets, fills, states, panel) were deleted and REBUILT from raw data with the current code,
+and run_val.py was run again with the identical frozen configs.  Result: VAL_tables.md is byte-identical (diff empty), val_headline.json is
+byte-identical, and the rebuilt parquet caches are identical (DataFrame.equals) to the first-run caches.  The first run is therefore the
+official VAL result and equals the rerun.

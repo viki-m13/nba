@@ -1,0 +1,197 @@
+{
+ "C1_LOCK_NONML": {
+  "n": 1370,
+  "games": 336,
+  "days_traded": 53,
+  "n_days": 53,
+  "trades_per_day": 25.849056603773583,
+  "pnl": 431.4928783501164,
+  "pnl_per_day": 8.141375063209743,
+  "c_per_share": 3.4811534397065316,
+  "win_rate": 0.9802919708029197,
+  "sharpe200": 7.464458598626672,
+  "sharpe252": 8.378833996145925,
+  "sharpe365": 10.083928275298584,
+  "t_game": 4.3421240723705745,
+  "worst_game": -51.08167386041913,
+  "best_game": 30.13074201794943,
+  "cost_per_day": 221.05628967285156,
+  "pnl_ex_top10": 314.67953142439785,
+  "avg_px": 0.9452099204063416,
+  "checks": {
+   "Sharpe200 >= 5": true,
+   "game-clustered t >= 3": true,
+   "mean >= +0.5c/share net": true,
+   "positive with +1c slip": true,
+   "positive without top 10 games": true,
+   "positive at d=30s": true,
+   "beats random-side placebo": true,
+   "beats favourite placebo (c/share)": true
+  },
+  "compound": [
+   {
+    "B0": 100,
+    "f": 0.25,
+    "geo_growth_pct_per_day": 4.491623689297408,
+    "arith_growth_pct_per_day": 5.015105633404741,
+    "max_dd_pct": -32.99082231628267,
+    "final_equity": 1026.4039589252295,
+    "n_trades": 1223,
+    "mean_stake": 20.18857483006545,
+    "frac_capacity_bound": 0.8920686835650041
+   },
+   {
+    "B0": 1000,
+    "f": 0.25,
+    "geo_growth_pct_per_day": 1.9893180816104472,
+    "arith_growth_pct_per_day": 2.0459448779995575,
+    "max_dd_pct": -7.575786285328062,
+    "final_equity": 2840.5240149804063,
+    "n_trades": 1282,
+    "mean_stake": 31.756789890088214,
+    "frac_capacity_bound": 0.9797191887675507
+   },
+   {
+    "B0": 10000,
+    "f": 0.25,
+    "geo_growth_pct_per_day": 0.5050578190221477,
+    "arith_growth_pct_per_day": 0.5096549357926415,
+    "max_dd_pct": -1.189494903236533,
+    "final_equity": 13060.495109529851,
+    "n_trades": 1282,
+    "mean_stake": 44.84814734936064,
+    "frac_capacity_bound": 0.9984399375975039
+   }
+  ]
+ },
+ "C2_LOCK_ALL": {
+  "n": 1208,
+  "games": 347,
+  "days_traded": 53,
+  "n_days": 53,
+  "trades_per_day": 22.79245283018868,
+  "pnl": 680.0970099540717,
+  "pnl_per_day": 12.832019055737202,
+  "c_per_share": 4.513682014831022,
+  "win_rate": 0.9619205298013245,
+  "sharpe200": 7.168870188861454,
+  "sharpe252": 8.047036829093088,
+  "sharpe365": 9.684610322938257,
+  "t_game": 4.261020709638984,
+  "worst_game": -67.53494657120896,
+  "best_game": 30.13074201794943,
+  "cost_per_day": 260.391357421875,
+  "pnl_ex_top10": 507.70527899168025,
+  "avg_px": 0.9159305095672607,
+  "checks": {
+   "Sharpe200 >= 5": true,
+   "game-clustered t >= 3": true,
+   "mean >= +0.5c/share net": true,
+   "positive with +1c slip": true,
+   "positive without top 10 games": true,
+   "positive at d=30s": true,
+   "beats random-side placebo": true,
+   "beats favourite placebo (c/share)": true
+  },
+  "compound": [
+   {
+    "B0": 100,
+    "f": 0.25,
+    "geo_growth_pct_per_day": 5.392152822440122,
+    "arith_growth_pct_per_day": 6.401582201974039,
+    "max_dd_pct": -41.72528329374636,
+    "final_equity": 1617.4788834036872,
+    "n_trades": 1091,
+    "mean_stake": 39.988163741026675,
+    "frac_capacity_bound": 0.8267644362969753
+   },
+   {
+    "B0": 1000,
+    "f": 0.25,
+    "geo_growth_pct_per_day": 2.1688146950523457,
+    "arith_growth_pct_per_day": 2.6735096796695514,
+    "max_dd_pct": -40.37254909778453,
+    "final_equity": 3117.9763264872354,
+    "n_trades": 1118,
+    "mean_stake": 75.5874370083788,
+    "frac_capacity_bound": 0.9293381037567084
+   },
+   {
+    "B0": 10000,
+    "f": 0.25,
+    "geo_growth_pct_per_day": -0.11900730935365811,
+    "arith_growth_pct_per_day": 0.13401601341091338,
+    "max_dd_pct": -31.609312829129,
+    "final_equity": 9388.388483331652,
+    "n_trades": 1119,
+    "mean_stake": 141.7208105713102,
+    "frac_capacity_bound": 0.9865951742627346
+   }
+  ]
+ },
+ "C3_EXACT": {
+  "n": 345,
+  "games": 161,
+  "days_traded": 49,
+  "n_days": 53,
+  "trades_per_day": 6.509433962264151,
+  "pnl": 101.39273431151466,
+  "pnl_per_day": 1.9130704587078236,
+  "c_per_share": 2.5781896638654582,
+  "win_rate": 1.0,
+  "sharpe200": 9.12619746021647,
+  "sharpe252": 10.244131242052962,
+  "sharpe365": 12.328813858243716,
+  "t_game": 5.079829195599403,
+  "worst_game": 0.0013099038011119483,
+  "best_game": 15.667948722917828,
+  "cost_per_day": 72.23509979248047,
+  "pnl_ex_top10": 46.77834481316769,
+  "avg_px": 0.9734914898872375,
+  "checks": {
+   "Sharpe200 >= 5": true,
+   "game-clustered t >= 3": true,
+   "mean >= +0.5c/share net": true,
+   "positive with +1c slip": true,
+   "positive without top 10 games": true,
+   "positive at d=30s": true,
+   "beats random-side placebo": true,
+   "beats favourite placebo (c/share)": true
+  },
+  "compound": [
+   {
+    "B0": 100,
+    "f": 0.25,
+    "geo_growth_pct_per_day": 1.916213418314694,
+    "arith_growth_pct_per_day": 1.9421505188206112,
+    "max_dd_pct": 0.0,
+    "final_equity": 273.46000489579126,
+    "n_trades": 280,
+    "mean_stake": 30.284779959851196,
+    "frac_capacity_bound": 0.44642857142857145
+   },
+   {
+    "B0": 1000,
+    "f": 0.25,
+    "geo_growth_pct_per_day": 0.9913475851028197,
+    "arith_growth_pct_per_day": 1.0172072289934582,
+    "max_dd_pct": 0.0,
+    "final_equity": 1686.789409798636,
+    "n_trades": 333,
+    "mean_stake": 65.14517348369108,
+    "frac_capacity_bound": 0.9369369369369369
+   },
+   {
+    "B0": 10000,
+    "f": 0.25,
+    "geo_growth_pct_per_day": 0.2902872273546686,
+    "arith_growth_pct_per_day": 0.2940139679638641,
+    "max_dd_pct": 0.0,
+    "final_equity": 11660.586129091571,
+    "n_trades": 334,
+    "mean_stake": 113.96472152503354,
+    "frac_capacity_bound": 0.9970059880239521
+   }
+  ]
+ }
+}
