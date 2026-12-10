@@ -1,0 +1,51 @@
+=== package: cfg=SB_fade_M_exit game=151185 2026-01-14 ladder=M strat=B role(leg1)=D pnl=$30.98 hit=1.0 netlock=True
+  leg B market 1186494 'Spread: Bulls (-5.5)' (spread, line=-5.5, YES=Bulls) token=NO fill ts=1768446384 px=0.1200 shares=30.00 fee_rate=0.03 fee=$0.095  final yes_final=0.0 token payoff=1
+      raw fill row: ts=1768446380 yes_price=0.8800 size=50.00 tby=True  -> taker bought YES at token price 0.8800
+      raw fill row: ts=1768446384 yes_price=0.8800 size=60.00 tby=False  -> taker bought NO at token price 0.1200
+  leg B market 1136377 'Jazz vs. Bulls' (moneyline, line=nan, YES=Jazz) token=NO fill ts=1768446966 px=0.8400 shares=30.00 fee_rate=0.03 fee=$0.121  final yes_final=0.0 token payoff=1
+      raw fill row: ts=1768446962 yes_price=0.1600 size=10.00 tby=False  -> taker bought NO at token price 0.8400
+      raw fill row: ts=1768446962 yes_price=0.1600 size=30.00 tby=False  -> taker bought NO at token price 0.8400
+      raw fill row: ts=1768446962 yes_price=0.1600 size=10.00 tby=False  -> taker bought NO at token price 0.8400
+      raw fill row: ts=1768446962 yes_price=0.1600 size=5.00 tby=True  -> taker bought YES at token price 0.1600
+      raw fill row: ts=1768446962 yes_price=0.1600 size=1339.33 tby=True  -> taker bought YES at token price 0.1600
+      raw fill row: ts=1768446964 yes_price=0.1600 size=50.00 tby=False  -> taker bought NO at token price 0.8400
+      raw fill row: ts=1768446964 yes_price=0.1600 size=20.00 tby=False  -> taker bought NO at token price 0.8400
+      raw fill row: ts=1768446964 yes_price=0.1700 size=6.00 tby=True  -> taker bought YES at token price 0.1700
+      raw fill row: ts=1768446964 yes_price=0.1700 size=5.00 tby=True  -> taker bought YES at token price 0.1700
+      raw fill row: ts=1768446964 yes_price=0.1610 size=30.00 tby=False  -> taker bought NO at token price 0.8390
+      raw fill row: ts=1768446964 yes_price=0.1600 size=13.96 tby=False  -> taker bought NO at token price 0.8400
+      raw fill row: ts=1768446966 yes_price=0.1600 size=85.73 tby=False  -> taker bought NO at token price 0.8400
+      raw fill row: ts=1768446966 yes_price=0.1800 size=1.22 tby=True  -> taker bought YES at token price 0.1800
+      raw fill row: ts=1768446966 yes_price=0.1640 size=950.00 tby=False  -> taker bought NO at token price 0.8360
+      raw fill row: ts=1768446966 yes_price=0.1710 size=50.00 tby=False  -> taker bought NO at token price 0.8290
+      raw fill row: ts=1768446966 yes_price=0.1800 size=5.00 tby=True  -> taker bought YES at token price 0.1800
+      raw fill row: ts=1768446966 yes_price=0.1600 size=10.00 tby=False  -> taker bought NO at token price 0.8400
+      raw fill row: ts=1768446966 yes_price=0.1710 size=30.00 tby=False  -> taker bought NO at token price 0.8290
+      raw fill row: ts=1768446966 yes_price=0.1800 size=8.78 tby=True  -> taker bought YES at token price 0.1800
+      raw fill row: ts=1768446966 yes_price=0.1680 size=14.00 tby=False  -> taker bought NO at token price 0.8320
+      raw fill row: ts=1768446966 yes_price=0.1670 size=58.00 tby=False  -> taker bought NO at token price 0.8330
+      raw fill row: ts=1768446966 yes_price=0.1800 size=2.22 tby=True  -> taker bought YES at token price 0.1800
+      raw fill row: ts=1768446966 yes_price=0.1680 size=37.00 tby=False  -> taker bought NO at token price 0.8320
+  score=126-128 (away-home); sum of leg P&L after fees = $30.98 (matches package pnl $30.98)
+=== package: cfg=SC_ml_tp game=234565 2026-03-05 ladder=M strat=C role(leg1)=D pnl=$1.16 hit=0.0 netlock=True
+  leg B market 1504202 'Spread: Wizards (-2.5)' (spread, line=-2.5, YES=Wizards) token=NO fill ts=1772756873 px=0.5400 shares=32.97 fee_rate=0.03 fee=$0.246  final yes_final=0.0 token payoff=1
+      raw fill row: ts=1772756869 yes_price=0.4600 size=24.50 tby=True  -> taker bought YES at token price 0.4600
+      raw fill row: ts=1772756873 yes_price=0.4700 size=9.24 tby=False  -> taker bought NO at token price 0.5300
+      raw fill row: ts=1772756873 yes_price=0.4600 size=9.00 tby=False  -> taker bought NO at token price 0.5400
+      raw fill row: ts=1772756873 yes_price=0.4600 size=65.93 tby=False  -> taker bought NO at token price 0.5400
+  leg B market 1454514 'Jazz vs. Wizards' (moneyline, line=nan, YES=Jazz) token=NO fill ts=1772757159 px=0.4100 shares=32.97 fee_rate=0.03 fee=$0.239  final yes_final=1.0 token payoff=0
+      raw fill row: ts=1772757155 yes_price=0.6000 size=10.00 tby=True  -> taker bought YES at token price 0.6000
+      raw fill row: ts=1772757155 yes_price=0.6000 size=8.00 tby=True  -> taker bought YES at token price 0.6000
+      raw fill row: ts=1772757155 yes_price=0.6000 size=90.00 tby=True  -> taker bought YES at token price 0.6000
+      raw fill row: ts=1772757157 yes_price=0.6000 size=25.00 tby=True  -> taker bought YES at token price 0.6000
+      raw fill row: ts=1772757159 yes_price=0.5900 size=500.00 tby=False  -> taker bought NO at token price 0.4100
+      raw fill row: ts=1772757159 yes_price=0.5900 size=10.00 tby=False  -> taker bought NO at token price 0.4100
+      raw fill row: ts=1772757159 yes_price=0.5900 size=20.00 tby=False  -> taker bought NO at token price 0.4100
+  score=122-112 (away-home); sum of leg P&L after fees = $1.16 (matches package pnl $1.16)
+=== package: cfg=SB_fade_M_exit game=153302 2026-01-15 ladder=M strat=B role(leg1)=U pnl=$0.31 hit=0.0 netlock=True
+  leg B market 1186514 'Spread: Celtics (-1.5)' (spread, line=-1.5, YES=Celtics) token=NO fill ts=1768526488 px=0.5600 shares=20.50 fee_rate=0.03 fee=$0.152  final yes_final=1.0 token payoff=0
+      raw fill row: ts=1768526484 yes_price=0.4400 size=9.00 tby=True  -> taker bought YES at token price 0.4400
+      raw fill row: ts=1768526488 yes_price=0.4400 size=41.00 tby=False  -> taker bought NO at token price 0.5600
+  leg B market 1143456 'Celtics vs. Heat' (moneyline, line=nan, YES=Celtics) token=YES fill ts=1768526516 px=0.4100 shares=20.50 fee_rate=0.03 fee=$0.149  final yes_final=1.0 token payoff=1
+      raw fill row: ts=1768526516 yes_price=0.4100 size=48.78 tby=True  -> taker bought YES at token price 0.4100
+  score=119-114 (away-home); sum of leg P&L after fees = $0.31 (matches package pnl $0.31)

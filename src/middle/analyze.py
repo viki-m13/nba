@@ -12,7 +12,7 @@ def sub(pl, months, names_or_choice):
     for m in months:
         days+=pl[m]['days']; gids+=pl[m]['gids']
         n=names_or_choice if isinstance(names_or_choice,str) else names_or_choice.get(m)
-        if n and len(pl[m]['pk'][n]): xs.append(pl[m]['pk'][n].assign(month=m))
+        if n and len(pl[m]['pk'][n]): xs.append(pl[m]['pk'][n].assign(month=m,cfg=n))
     return (pd.concat(xs,ignore_index=True) if xs else pd.DataFrame()), days, gids
 def S(pk,days,gids): return stats.summarize(pk,days,gids)
 if __name__=="__main__":

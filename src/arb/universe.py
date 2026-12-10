@@ -299,7 +299,7 @@ def text_axes(ev):
             if kind == "d":
                 yr, mon, day = val
                 if not yr:
-                    ey = dt.datetime.fromtimestamp(m["end"] or time.time(), dt.timezone.utc).year
+                    ey = dt.datetime.fromtimestamp((m["end"] or time.time()) - 2 * 86400, dt.timezone.utc).year
                     yr = ey
                 val = yr * 10000 + mon * 100 + day
             if val in seen:
@@ -312,6 +312,11 @@ def text_axes(ev):
                 items.append((float(val), m["t"][1], m["t"][0], mi))     # Yes = V < thr  => U token is the No
         if not items or len(items) < 2:
             continue
+        if kind == "d":
+            # parsed deadline order must agree with endDate order (guards missing-year / mislabelled dates)
+            ends_by_val = [ev["markets"][x[3]]["end"] or 0 for x in sorted(items)]
+            if any(b < a for a, b in zip(ends_by_val, ends_by_val[1:])):
+                continue
         out.append(dict(key="X|%s|%s|%s" % (ev["slug"], direction, key[0][:50]), items=sorted(items), kind="text_" + kind))
     return out
 
