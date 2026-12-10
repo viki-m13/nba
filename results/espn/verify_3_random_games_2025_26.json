@@ -1,0 +1,50 @@
+[
+ {
+  "espn_id": "401810399",
+  "date": "2026-01-11 00:30:00+00:00",
+  "matchup": "LAC@DET",
+  "header_final": "98-92",
+  "last_play_final": "98-92",
+  "scores_equal": true,
+  "n_plays": 514,
+  "wallclock_nonmissing": 1.0,
+  "wallclock_monotone_nondecreasing": false,
+  "n_wallclock_backward_steps": 1,
+  "elapsed_monotone": true,
+  "scores_monotone": true,
+  "tip_to_end_min": 147.01666666666668,
+  "n_periods": 4
+ },
+ {
+  "espn_id": "401869192",
+  "date": "2026-04-19 19:30:00+00:00",
+  "matchup": "PHX@OKC",
+  "header_final": "84-119",
+  "last_play_final": "84-119",
+  "scores_equal": true,
+  "n_plays": 477,
+  "wallclock_nonmissing": 1.0,
+  "wallclock_monotone_nondecreasing": false,
+  "n_wallclock_backward_steps": 4,
+  "elapsed_monotone": true,
+  "scores_monotone": true,
+  "tip_to_end_min": 141.01666666666668,
+  "n_periods": 4
+ },
+ {
+  "espn_id": "401809962",
+  "date": "2025-10-26 22:00:00+00:00",
+  "matchup": "MIL@CLE",
+  "header_final": "113-118",
+  "last_play_final": "113-118",
+  "scores_equal": true,
+  "n_plays": 519,
+  "wallclock_nonmissing": 1.0,
+  "wallclock_monotone_nondecreasing": false,
+  "n_wallclock_backward_steps": 6,
+  "elapsed_monotone": true,
+  "scores_monotone": true,
+  "tip_to_end_min": 155.21666666666667,
+  "n_periods": 4
+ }
+]

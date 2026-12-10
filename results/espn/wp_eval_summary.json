@@ -1,0 +1,41 @@
+{
+ "2025-26": {
+  "n_states": 634588,
+  "n_games": 1312,
+  "logloss": 0.4465090873578944,
+  "brier": 0.14937633993056504,
+  "logloss_no_poss": 0.4471507685871254,
+  "espn_wp_logloss_same_rows": 0.4445426063043685,
+  "ours_logloss_same_rows": 0.4465090873578944,
+  "espn_wp_brier_same_rows": 0.1483611015052286,
+  "ours_brier_same_rows": 0.14937633993056504,
+  "logloss_last5min": 0.19395402531241693,
+  "espn_logloss_last5min": 0.19955238509931708
+ },
+ "2026-27_to_date": {
+  "n_states": 162027,
+  "n_games": 329,
+  "logloss": 0.46424435175967094,
+  "brier": 0.15728341434175397,
+  "logloss_no_poss": 0.4648417614152735,
+  "espn_wp_logloss_same_rows": 0.4476636773239759,
+  "ours_logloss_same_rows": 0.46424435175967094,
+  "espn_wp_brier_same_rows": 0.1499215324791547,
+  "ours_brier_same_rows": 0.15728341434175397,
+  "logloss_last5min": 0.16889130893613513,
+  "espn_logloss_last5min": 0.18602506925743864
+ },
+ "2024-25_in_sample": {
+  "n_states": 619706,
+  "n_games": 1317,
+  "logloss": 0.4571543204875953,
+  "brier": 0.1531886489749431,
+  "logloss_no_poss": 0.45763266904115774,
+  "espn_wp_logloss_same_rows": 0.4559450591585754,
+  "ours_logloss_same_rows": 0.45715444480028244,
+  "espn_wp_brier_same_rows": 0.1523527444509888,
+  "ours_brier_same_rows": 0.15318873481319284,
+  "logloss_last5min": 0.21081928637730138,
+  "espn_logloss_last5min": 0.2155771623486571
+ }
+}

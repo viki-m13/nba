@@ -2,7 +2,8 @@
 import json, os, sys, time, requests
 OUT='/home/user/nbadata/poly/_raw'; os.makedirs(OUT,exist_ok=True)
 H={'User-Agent':'research-client/1.0'}
-SF=f'{OUT}/enum_state.json'; OF=f'{OUT}/events.jsonl'
+CL=sys.argv[2] if len(sys.argv)>2 else 'true'
+SF=f'{OUT}/enum_state_{CL}.json'; OF=f'{OUT}/events_{CL}.jsonl'
 def get(p):
     for a in range(10):
         time.sleep(0.3)
@@ -11,13 +12,13 @@ def get(p):
         if r.status_code==200: return r.json()
         print('status',r.status_code,flush=True); time.sleep(min(120,2**a))
     raise SystemExit('gamma refusing')
-MK=['id','question','conditionId','slug','outcomes','outcomePrices','active','closed','createdAt','startDate','endDate','closedTime','umaEndDate','volume','volumeNum','clobTokenIds','negRisk','gameStartTime','feesEnabled','feeType','feeSchedule','makerBaseFee','takerBaseFee','sportsMarketType','line','groupItemTitle','resolutionStatus','umaResolutionStatus','orderPriceMinTickSize','acceptingOrdersTimestamp','gameId','lastTradePrice','events']
+MK=['id','question','conditionId','slug','outcomes','outcomePrices','active','closed','createdAt','startDate','endDate','closedTime','umaEndDate','volume','volumeNum','clobTokenIds','negRisk','gameStartTime','feesEnabled','feeType','feeSchedule','makerBaseFee','takerBaseFee','sportsMarketType','line','groupItemTitle','resolutionStatus','umaResolutionStatus','orderPriceMinTickSize','acceptingOrdersTimestamp','gameId','lastTradePrice']
 EK=['id','slug','title','startDate','endDate','createdAt','closedTime','eventDate','startTime','gameId','score','period','ended','finishedTimestamp','seriesSlug','negRisk','volume','teams','parentEventId']
 st=json.load(open(SF)) if os.path.exists(SF) else dict(cursor=None,pages=0,events=0,done=False)
 f=open(OF,'a')
 tag=sys.argv[1] if len(sys.argv)>1 else '745'
 while not st['done']:
-    p=dict(tag_id=tag,closed='true',limit=100,order='startDate',ascending='true')
+    p=dict(tag_id=tag,closed=CL,limit=100,order='startDate',ascending='true')
     if st['cursor']: p['after_cursor']=st['cursor']
     j=get(p); ev=j['events']
     for e in ev:
