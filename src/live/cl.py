@@ -1,7 +1,7 @@
 """Shared helpers for the paper-only live recorder (NO orders, NO wallet, NO keys)."""
 import os, sys, gzip, json, time, threading
 ROOT = "/home/user/nba"
-DATA = "/home/user/nbadata/live"
+DATA = os.environ.get("NBALIVE_DATA", "/home/user/nbadata/live")
 RES = f"{ROOT}/results/live"
 UA = {"User-Agent": "research-client/1.0"}
 sys.path[:0] = [f"{ROOT}/src/espn", f"{ROOT}/src/strat"]
@@ -19,9 +19,9 @@ def now_ms():
 class GzRoll:
     """Hourly-rolled gzip text writer.  File name: {DATA}/{stream}/{stream}_YYYYMMDDHH.part{N}.jsonl.gz ;
     each flush closes a gzip member (concatenated members are valid gzip), so a crash loses at most the unflushed buffer."""
-    def __init__(self, stream, flush_s=5.0):
+    def __init__(self, stream, flush_s=5.0, level=3):
         self.stream = stream; self.dir = f"{DATA}/{stream}"; os.makedirs(self.dir, exist_ok=True)
-        self.buf = []; self.flush_s = flush_s; self.last = time.time(); self.lock = threading.Lock(); self.n = 0
+        self.level = level; self.buf = []; self.flush_s = flush_s; self.last = time.time(); self.lock = threading.Lock(); self.n = 0
 
     def write(self, line):
         with self.lock:
@@ -34,7 +34,7 @@ class GzRoll:
         hr = time.strftime("%Y%m%d%H", time.gmtime())
         data = ("\n".join(self.buf) + "\n").encode()
         with open(f"{self.dir}/{self.stream}_{hr}.jsonl.gz", "ab") as f:
-            f.write(gzip.compress(data, 3))
+            f.write(gzip.compress(data, self.level))
         self.buf = []; self.last = time.time()
 
     def flush(self):
