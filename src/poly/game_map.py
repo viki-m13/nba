@@ -35,8 +35,9 @@ def main():
         dt = datetime.strptime(d, '%Y-%m-%d')
         for k in (-1, 0, 1):
             days.add((dt + timedelta(days=k)).strftime('%Y%m%d'))
+    import os
     espn = {}
-    for i, d in enumerate(sorted(days)):
+    for i, d in enumerate([] if os.path.exists(f'{ROOT}/_raw/espn_all.parquet') else sorted(days)):
         j = get(d)
         if not j:
             print('fail', d); continue
@@ -50,8 +51,9 @@ def main():
                                   e_name=ev.get('name'))
         if i % 50 == 0:
             print(i, len(days), flush=True)
-    E = pd.DataFrame(espn.values())
-    E.to_parquet(f'{ROOT}/_raw/espn_all.parquet')
+    if espn:
+        E = pd.DataFrame(espn.values()); E.to_parquet(f'{ROOT}/_raw/espn_all.parquet')
+    E = pd.read_parquet(f'{ROOT}/_raw/espn_all.parquet')
     rows = []
     for r in g.itertuples():
         ea, eh = e_abbr(r.away), e_abbr(r.home)
@@ -63,11 +65,20 @@ def main():
             best = cand.iloc[0] if cand.iloc[0].dd <= 1 else None
         else:
             best = None
+        swapped = False
+        if best is None:   # fallback: slug team order reversed vs ESPN home/away
+            cand = E[(E.e_away == eh) & (E.e_home == ea)].copy()
+            if len(cand):
+                gd = datetime.strptime(r.game_date, '%Y-%m-%d')
+                cand['dd'] = [abs((datetime.strptime(x, '%Y%m%d') - gd).days) for x in cand.espn_day]
+                cand = cand.sort_values(['dd', 'espn_date'])
+                if cand.iloc[0].dd <= 1:
+                    best = cand.iloc[0]; swapped = True
         row = dict(game_date=r.game_date, away=r.away, home=r.home, poly_event_ids=json.dumps(r.poly_event_ids), poly_game_id=r.poly_game_id,
                    game_start_ts=r.game_start_ts)
         if best is not None:
             row.update({k: best[k] for k in ['espn_event_id', 'espn_date', 'status', 'home_score', 'away_score', 'home_winner', 'away_winner']})
-            row['espn_day_offset'] = int(best.dd); row['matched'] = True
+            row['espn_day_offset'] = int(best.dd); row['matched'] = True; row['home_away_swapped'] = swapped
         else:
             row['matched'] = False
         rows.append(row)

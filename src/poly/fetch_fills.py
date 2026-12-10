@@ -118,19 +118,26 @@ def plan():
     m = pd.read_parquet(f'{ROOT}/markets_pre.parquet', columns=['market_id', 'condition_id', 'yes_token', 'event_id', 'gamma_volume', 'game_date'])
     cov = pd.read_parquet(f'{RAW}/tape_cov.parquet')[['market_id', 'sz']]
     m = m.merge(cov, on='market_id', how='left'); m['sz'] = m.sz.fillna(0)
-    m = m[m.gamma_volume > 0].copy()
+    ZERO = os.environ.get('ZERO_MARCH') == '1'   # Gamma volume field is 0 for ~68% of markets with game dates 2026-03-04..25 although trades exist
+    if ZERO:
+        m = m[(m.gamma_volume == 0) & m.game_date.between('2026-03-01', '2026-03-31')].copy()
+        m['gamma_volume'] = 1.0
+    else:
+        m = m[m.gamma_volume > 0].copy()
     m['covered'] = ((m.sz - m.gamma_volume).abs() <= np.maximum(0.01 * m.gamma_volume, 5)) & (m.sz > 0)
     need = m[~m.covered]
+    if ZERO:
+        need = m
     tasks = []
     for e, g in m.groupby('event_id'):
         n = need[need.event_id == e]
         if not len(n):
             continue
         if len(n) >= 0.5 * len(g) and len(n) > 1:
-            tasks.append(dict(kind='ev', name=f'ev{e}', event_id=int(e), vol=n.gamma_volume.sum(), cands=n))
+            tasks.append(dict(kind='ev', name=f'ev{e}{"z" if ZERO else ""}', event_id=int(e), vol=n.gamma_volume.sum(), cands=n))
         else:
             for r in n.itertuples():
-                tasks.append(dict(kind='c', name=f'c{r.market_id}', cond=r.condition_id, vol=r.gamma_volume, cands=n[n.market_id == r.market_id]))
+                tasks.append(dict(kind='c', name=f'c{r.market_id}{"z" if ZERO else ""}', cond=r.condition_id, vol=r.gamma_volume, cands=n[n.market_id == r.market_id]))
     return m, need, tasks
 
 

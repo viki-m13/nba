@@ -31,9 +31,14 @@ c.execute("""CREATE TABLE u AS SELECT * FROM (
     UNION ALL
     SELECT *, 1 AS pri, row_number() OVER (PARTITION BY market_id, ts, round(yes_price*10000), round(size*100), tby) AS occ FROM api)) WHERE rr = 1""")
 print('merged', c.execute("select source, count(*) from u group by 1").fetchall())
+c.execute("DROP TABLE tape"); c.execute("DROP TABLE api")
 out = f'{ROOT}/fills'
 shutil.rmtree(out, ignore_errors=True)
-c.execute(f"""COPY (SELECT u.ts, u.market_id, m.condition_id, u.yes_price, u.size, u.tby, u.maker_id, u.taker_id, u.mtok, u.fk, u.rn, u.txh, u.source,
-    strftime(to_timestamp(u.ts), '%Y-%m') AS ym FROM u JOIN mk m USING (market_id) ORDER BY u.market_id, u.ts)
-    TO '{out}' (FORMAT parquet, COMPRESSION zstd, COMPRESSION_LEVEL 9, PARTITION_BY (ym), FILENAME_PATTERN 'part_{{i}}', OVERWRITE_OR_IGNORE true)""")
+c.execute("ALTER TABLE u ADD COLUMN ym VARCHAR"); c.execute("UPDATE u SET ym = strftime(to_timestamp(ts), '%Y-%m')")
+for (ym,) in c.execute("select distinct ym from u order by 1").fetchall():
+    os.makedirs(f'{out}/ym={ym}', exist_ok=True)
+    c.execute(f"""COPY (SELECT u.ts, u.market_id, m.condition_id, u.yes_price, u.size, u.tby, u.maker_id, u.taker_id, u.mtok, u.fk, u.rn, u.txh, u.source
+        FROM u JOIN mk m USING (market_id) WHERE u.ym='{ym}' ORDER BY u.market_id, u.ts)
+        TO '{out}/ym={ym}/part_0.parquet' (FORMAT parquet, COMPRESSION zstd, COMPRESSION_LEVEL 9)""")
+    print(ym, flush=True)
 print('written', c.execute(f"select count(*), sum(size*yes_price) from read_parquet('{out}/*/*.parquet')").fetchall())
