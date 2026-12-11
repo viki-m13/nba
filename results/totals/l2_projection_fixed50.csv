@@ -1,0 +1,7 @@
+latency_ms,win_rate,fills_per_game,ev_per_fill,usd_per_game_day,usd_total_span
+250,backtest 99.2%,4.0,1.572,39.5,10470.0
+250,conservative 98.0%,4.0,0.985,24.8,6560.0
+250,stress 97.0%,4.0,0.496,12.5,3302.0
+50,backtest 99.2%,4.23,1.536,40.8,10817.0
+50,conservative 98.0%,4.23,0.954,25.4,6719.0
+50,stress 97.0%,4.23,0.469,12.5,3305.0
