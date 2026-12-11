@@ -73,8 +73,20 @@ p_min 0.97 / edge 1c, totals + 1H totals, file `/home/user/nbadata/live/sports_t
 Implied live execution: when the feed updates, take any displayed ask <= limit immediately (taker); optionally also
 rest a bid at the limit for up to 20 s.
 
+
+### L2 (full order book) fill check — recorded night 2026-12-11
+Book reconstructed from every CLOB websocket message (best ask matches the recorded top of book on all 55 signals).
+For the 55 near-settled total signals with an ask <= limit at the Polymarket-feed signal time (`results/totals/l2_fill_check_2026-12-11.csv`):
+- Still available (ask <= limit) after 50 ms: 100%; after 250 ms: 94.5%; after 1 s: 92.7%; after 5 s: 78%.
+- How long the cheap ask stayed: median 16.6 s (p10 1.3 s, p25 4.3 s, p75 86 s).
+- Size at the best ask at signal time: median 297 shares (p25 100); enough for a $50 order at the best level in 84% of cases;
+  the rest fill across the next levels <= limit (full-depth fill sizes are in the CSV, `sh0`/`cost0`).
+- So the race is not tight: at millisecond speed we would have been filled on essentially all 55; even 1 s late on ~93%.
+Limits: one night, 9 games, all 55 won (no loss observed yet). The ask staying at the same price may be a refreshed order,
+which is still fillable. Our own order would remove liquidity; at $50 per fill vs median ~300 shares at the best level this is small.
+
 ### What is unknown until it trades live
-1. Whether our resting buy actually fills at the backtested prices and size (queue, other bots taking it first).
+1. Whether fills hold up beyond one recorded night (the L2 check above says the cheap asks usually stay for seconds).
 2. Whether Polymarket's sports feed score is ever transiently wrong the way ESPN's was (wrong scores lose the whole stake).
 3. Whether the mispricing persists now that fees are 5% on newer markets and more bots trade NBA.
 
