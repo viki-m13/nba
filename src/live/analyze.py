@@ -2,7 +2,7 @@
 """Offline analysis of the paper recorder streams -> results/live/LIVE_NIGHT1.md (sections assembled by report()).
 All numbers computed from DATA/<stream>/*.jsonl.gz.  Paper only."""
 import os, sys, json, gzip, glob, io, math, collections
-import numpy as np, pandas as pd
+import numpy as np, pandas as pd, time
 from cl import *
 
 def jl(stream, contains=None):
@@ -103,11 +103,34 @@ class World:
                     self._res[m["market_id"]] = y
         return self._res
 
-def first_polls():
-    d = {}
-    for p in jl("espn"):
-        d[p["game"]] = min(d.get(p["game"], 1 << 62), p["recv"])
-    return d
+def restart_times():
+    import re, calendar
+    out = []
+    for l in open(f"{DATA}/monitor.log"):
+        if "recorder started" in l:
+            hh = l[:8]; day = "2026-12-11"
+            out.append(calendar.timegm(time.strptime(f"{day} {hh}", "%Y-%m-%d %H:%M:%S")) * 1000)
+    return out
+
+def first_set():
+    """(game, recv) of the first poll of each game after every recorder (re)start - backlog of already-old plays"""
+    rs = sorted(restart_times()); ev = jl("espn"); best = {}
+    for p in ev:
+        k = None
+        for r in rs:
+            if p["recv"] >= r: k = r
+        if k is None: continue
+        key = (p["game"], k)
+        best[key] = min(best.get(key, 1 << 62), p["recv"])
+    return {(g, r) for (g, _), r in best.items()}
+
+def first_mask(df, gcol="game", rcol="recv"):
+    fs = first_set()
+    return pd.Series([(g, r) in fs for g, r in zip(df[gcol], df[rcol])], index=df.index)
+
+def fix1():
+    try: return int(open(f"{DATA}/FIX1_TS_MS").read())
+    except Exception: return 0
 
 # ------------------------------------------------------------------ A: coverage
 def sec_coverage(W):
@@ -137,7 +160,7 @@ def sec_espn(W):
     P = pd.DataFrame(jl("espn"))
     s = "## 2. ESPN feed lag\n\n"
     if P.empty: return s + "(no ESPN plays recorded)\n\n"
-    fp = first_polls(); P = P[(~P.backfill.fillna(False)) & (P.recv != P.game.map(fp))]
+    P = P[(~P.backfill.fillna(False)) & (~first_mask(P))]
     pl = pd.DataFrame(jl("espn_poll"))
     s += "- The first poll of each game after the (re)start is excluded from lag statistics (it contains a backlog of already-old plays).\n"
     s += f"- ESPN plays recorded: {len(P):,} over {P.game.nunique()} games; summary polls: {len(pl):,} (every ~2.5 s per live game)\n"
@@ -155,8 +178,7 @@ def sec_book_vs_espn(W):
     P = pd.DataFrame(jl("espn"))
     s = "## 3. Did the book move before our ESPN feed reported the play?\n\n"
     if P.empty: return s + "(no data)\n\n"
-    fp = first_polls()
-    P = P[(~P.backfill.fillna(False)) & (P.recv != P.game.map(fp)) & (P.scoring == True) & P.wc.notna()]
+    P = P[(~P.backfill.fillna(False)) & (~first_mask(P)) & (P.scoring == True) & P.wc.notna()]
     rows = []
     for g in W.games:
         gp = P[P.game == g["slug"]]
@@ -190,8 +212,14 @@ def sec_book_vs_espn(W):
 def load_trades(W):
     """all last_trade_price prints: columns ts(server ms), recv, tok, price, size, side"""
     rows = []
-    for l in read_stream("clob"):
-        if "last_trade_price" not in l: continue
+    import subprocess
+    fl = sorted(glob.glob(f"{DATA}/clob/clob_*.jsonl.gz"))
+    def _lines():
+        for f in fl:
+            p = subprocess.Popen(f"zcat '{f}' | grep -a last_trade_price", shell=True, stdout=subprocess.PIPE, text=True, errors="ignore")
+            for l in p.stdout: yield l
+            p.wait()
+    for l in _lines():
         try:
             recv, raw = l.split("\t", 1); m = json.loads(raw)
         except Exception: continue
@@ -240,11 +268,14 @@ def sec_signals(W):
     sn = pd.DataFrame([x for x in L if x["k"] == "snap"])
     if sig.empty: return s + "(no signals)\n\n"
     res = W.resolution()
-    fp = first_polls(); nfp = int((sig.t == sig.game.map(fp)).sum())
-    sig = sig[sig.t != sig.game.map(fp)].copy()
+    fm = first_mask(sig, "game", "t"); nfp = int(fm.sum())
+    sig = sig[~fm].copy()
+    bad1h = sig.mtype.str.startswith("1h") & (sig.t < fix1()); n1h = int(bad1h.sum())
+    sig = sig[~bad1h].copy()
     sig["yes_final"] = sig.market_id.map(res)
     sig["win"] = np.where(sig.side == 0, sig.yes_final, 1 - sig.yes_final)
     s += f"- {nfp} signals from each game's first poll after the restart were excluded (stale-backlog states).\n"
+    s += f"- {n1h} one-half-market signals logged before 03:04 UTC were excluded: a bug in the live 1H-done flag (NaN halftime score) produced false 'exact' 1H signals until it was fixed and the recorder restarted at 03:04 UTC.\n"
     s += f"- Signals logged: {len(sig):,} ({sig.market_id.nunique()} distinct markets, {sig.game.nunique()} games); resolved: {sig.yes_final.notna().mean():.0%}\n"
     s += "- Signal = ESPN play whose model probability for a side is above the config's p_min (C1_LOCK_NONML p>=0.97, edge 1c, types total/spread/1H; C2 p>=0.95 edge 2c incl. moneyline; C3 exact-only p>=0.99 edge 0.5c).  Limit = p - edge (cap 0.99).  Repeat signals on the same market-side are throttled (>=20 s apart, max 8, stop after the first fill at +0).\n\n"
     cnt = sig.groupby(["cfg", "mtype"]).size().unstack(0).fillna(0).astype(int).reset_index()
@@ -380,13 +411,15 @@ def sec_xm(W):
         F = F[F.sh > 0]
         s += "\n### Paper trade: after a jump, buy alt rungs with ask + fee <= implied - 1c (walk the book, $50 cap per rung-side per jump); P&L at resolution\n\n"
         out = []
-        for off in (100, 500, 1000, 3000, 10000):
-            f = F[(F.off == off) & F.win.notna()]
-            fa = f.copy(); fd = f.sort_values("jid").drop_duplicates(["market_id", "side"])
-            for nm, d in (("all fills", fa), ("first fill per market-side", fd)):
-                pnl = d.sh * d.win - d.cost - d.fee
-                out.append(dict(offset_ms=off, which=nm, fills=len(d), usd=d.cost.sum(), avg_px=d.cost.sum() / d.sh.sum() if d.sh.sum() else np.nan, avg_implied_v=(d.v * d.sh).sum() / d.sh.sum() if d.sh.sum() else np.nan,
-                                win=(d.win * d.sh).sum() / d.sh.sum() if d.sh.sum() else np.nan, pnl_usd=pnl.sum(), pnl_c_per_sh=100 * pnl.sum() / d.sh.sum() if d.sh.sum() else np.nan))
+        for var, FF in (("all", F), ("midrange", F[(F.v.between(0.15, 0.85)) & (F.ask >= 0.10)])):
+            for off in (100, 500, 1000, 3000, 10000):
+                f = FF[(FF.off == off) & FF.win.notna()]
+                fa = f.copy(); fd = f.sort_values("jid").drop_duplicates(["market_id", "side"])
+                for nm, d in (("all fills", fa), ("first fill per market-side", fd)):
+                    pnl = d.sh * d.win - d.cost - d.fee
+                    out.append(dict(rungs=var, offset_ms=off, which=nm, fills=len(d), usd=d.cost.sum(), avg_px=d.cost.sum() / d.sh.sum() if d.sh.sum() else np.nan, avg_implied_v=(d.v * d.sh).sum() / d.sh.sum() if d.sh.sum() else np.nan,
+                                    win=(d.win * d.sh).sum() / d.sh.sum() if d.sh.sum() else np.nan, pnl_usd=pnl.sum(), pnl_c_per_sh=100 * pnl.sum() / d.sh.sum() if d.sh.sum() else np.nan))
+        s += "(`midrange` = only rungs whose implied value is 0.15-0.85 and ask >= 10c, i.e. excluding the far tails where the normal approximation is poor.)\n\n"
         s += md_table(pd.DataFrame(out))
         # really stale vs correctly priced: did the same token's ask rise to the implied level within 10 s?
         jt = J.set_index("jid").t
@@ -421,7 +454,7 @@ def sec_sports(W):
     # score-change timeline per game vs ESPN
     P = pd.DataFrame(jl("espn"))
     if P.empty: return s + "\n"
-    fp = first_polls(); P = P[(P.recv != P.game.map(fp)) & (P.scoring == True)]
+    P = P[(~first_mask(P)) & (P.scoring == True)]
     gid = {str(g["poly_game_id"]): g for g in W.games}
     res = []
     for g_, d in D.groupby("gameId"):

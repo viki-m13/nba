@@ -34,10 +34,10 @@ while True:
     free = shutil.disk_usage("/home/user").free / 1e9; size = du(DATA) / 1e9
     if free < 1.2 and not os.path.exists(STOP):
         open(STOP, "a").close(); log("DISK LOW", free, "-> STOP")
-    if size > 0.55 and not os.path.exists(f"{DATA}/DROP_RAW"):
-        open(f"{DATA}/DROP_RAW", "a").close(); log("DATA > 0.55GB -> DROP_RAW", size)
-    if size > 1.0 and not os.path.exists(STOP):
-        open(STOP, "a").close(); log("DATA > 1GB -> STOP", size)
+    if size > 8.0 and not os.path.exists(f"{DATA}/DROP_RAW"):
+        open(f"{DATA}/DROP_RAW", "a").close(); log("DATA > 8GB -> DROP_RAW", size)
+    if size > 14.0 and not os.path.exists(STOP):
+        open(STOP, "a").close(); log("DATA > 14GB -> STOP", size)
     stopping = os.path.exists(STOP) or now > END
     alive = proc is not None and proc.poll() is None
     stale = False

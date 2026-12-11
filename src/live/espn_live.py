@@ -62,14 +62,15 @@ def build_S(j, game):
     p["is_last"] = False
     if done: p.loc[p.index[-1], "is_last"] = True
     h1 = p[p.period == 2]
-    if len(h1) and ((p.period >= 3).any() or done):
+    endp = h1[(h1.type_text == "End Period") | h1.text.fillna("").str.startswith("End of the 2nd")]
+    p["h1_done"] = (p.period >= 3)
+    if len(endp):
+        k = endp.index[0]
+        p.loc[(p.period == 2) & (p.index >= k), "h1_done"] = True
+    if len(h1) and p.h1_done.any():
         h1l = h1.iloc[-1]; p["h1_margin"] = h1l.margin; p["h1_total"] = h1l.cur_total
     else:
         p["h1_margin"] = np.nan; p["h1_total"] = np.nan
-    lastp2 = (p.period == 2) & (~(p.period.shift(-1) == 2))
-    p["h1_done"] = (p.period >= 3) | lastp2 & ((p.period.shift(-1) > 2) | done | (p.clock_s <= 0))
-    # 1H is only "done" if the period-2 clock hit 0 or period 3 started
-    p["h1_done"] = (p.period >= 3) | ((p.period == 2) & (p.clock_s <= 0))
     p["h1_margin"] = p.h1_margin.where(p.h1_done); p["h1_total"] = p.h1_total.where(p.h1_done)
     p["game_status"] = name
     return p
