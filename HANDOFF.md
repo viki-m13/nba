@@ -58,6 +58,21 @@ At 35 s (ESPN feed) it is +3.03¢, Sharpe 5.6; at 5 s +3.15¢. Results by delay:
 - Fill model assumes a limit order resting up to 20 s at our price; no queue or own-impact model.
 - Capacity: median trade ~28 shares; profit ≈ $2/day at $50/trade; it cannot reach 20%/day.
 
+
+### Fill check on the live order book (added after the user asked "will we get filled?")
+The 14-month backtest only credits a fill when a real trade printed at <= our limit within 20 s (we take <= 50% of it):
+that proves a seller existed at our price, not that we would have beaten the buyer who took it.
+Direct check on the recorded night 2026-12-11 (real order books, signal = Polymarket sports-feed update, config C1
+p_min 0.97 / edge 1c, totals + 1H totals, file `/home/user/nbadata/live/sports_trigger_signals.csv`, not in repo):
+- 625 total markets signalled; in 97% of signals the best ask was above our limit (no trade).
+- **55 market-sides had a resting ask <= our limit at the signal instant** (buy immediately as taker, no waiting);
+  median size available ~200 shares (IQR 100-840), so a $50 order fits.
+- All 55 won; avg ask 0.951; +4.5c/share after fees; +$111 for the night (11 games, ~4 h).
+- This is MORE opportunity than the print-based backtest implies (~2.4/day), but it is one night, so treat it as a
+  plausibility check. Still unknown: whether another bot takes the same ask in the milliseconds before us.
+Implied live execution: when the feed updates, take any displayed ask <= limit immediately (taker); optionally also
+rest a bid at the limit for up to 20 s.
+
 ### What is unknown until it trades live
 1. Whether our resting buy actually fills at the backtested prices and size (queue, other bots taking it first).
 2. Whether Polymarket's sports feed score is ever transiently wrong the way ESPN's was (wrong scores lose the whole stake).
