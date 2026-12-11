@@ -1,0 +1,14 @@
+game,pnl,sh,slug,split,live_hrs
+0,13.04,795.31,nba-nyk-cha-2026-12-10,dev,0.88
+1,148.71,882.46,nba-chi-orl-2026-12-10,dev,0.82
+2,92.99,872.2,nba-ind-was-2026-12-10,dev,0.7
+3,18.58,628.15,nba-det-phi-2026-12-10,dev,0.55
+4,-10.2,762.81,nba-nop-bkn-2026-12-10,dev,1.51
+5,-17.95,744.76,nba-cle-mia-2026-12-10,dev,1.13
+6,42.14,782.23,nba-tor-mil-2026-12-10,heldout,1.8
+7,-116.87,789.91,nba-por-dal-2026-12-10,heldout,1.92
+8,56.93,780.27,nba-okc-phx-2026-12-10,heldout,2.3
+9,-35.29,789.64,nba-den-gsw-2026-12-10,heldout,2.3
+10,60.99,824.13,nba-uta-lal-2026-12-10,heldout,2.57
+11,52.49,821.62,nba-min-sac-2026-12-10,heldout,2.38
+12,-61.77,803.7,nba-hou-lac-2026-12-10,heldout,2.12
