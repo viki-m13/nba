@@ -103,6 +103,12 @@ class World:
                     self._res[m["market_id"]] = y
         return self._res
 
+def first_polls():
+    d = {}
+    for p in jl("espn"):
+        d[p["game"]] = min(d.get(p["game"], 1 << 62), p["recv"])
+    return d
+
 # ------------------------------------------------------------------ A: coverage
 def sec_coverage(W):
     s = "## 1. Coverage\n\n"
@@ -131,8 +137,9 @@ def sec_espn(W):
     P = pd.DataFrame(jl("espn"))
     s = "## 2. ESPN feed lag\n\n"
     if P.empty: return s + "(no ESPN plays recorded)\n\n"
-    P = P[~P.backfill.fillna(False)]
+    fp = first_polls(); P = P[(~P.backfill.fillna(False)) & (P.recv != P.game.map(fp))]
     pl = pd.DataFrame(jl("espn_poll"))
+    s += "- The first poll of each game after the (re)start is excluded from lag statistics (it contains a backlog of already-old plays).\n"
     s += f"- ESPN plays recorded: {len(P):,} over {P.game.nunique()} games; summary polls: {len(pl):,} (every ~2.5 s per live game)\n"
     lg = P.lag_ms.dropna() / 1000
     s += "- Lag = our receive time minus the play's ESPN `wallclock` (wallclock has 1 s resolution in most plays). Quantiles (s): " + json.dumps({k: round(v, 2) for k, v in q(lg).items()}) + "\n"
@@ -148,7 +155,8 @@ def sec_book_vs_espn(W):
     P = pd.DataFrame(jl("espn"))
     s = "## 3. Did the book move before our ESPN feed reported the play?\n\n"
     if P.empty: return s + "(no data)\n\n"
-    P = P[(~P.backfill.fillna(False)) & (P.scoring == True) & P.wc.notna()]
+    fp = first_polls()
+    P = P[(~P.backfill.fillna(False)) & (P.recv != P.game.map(fp)) & (P.scoring == True) & P.wc.notna()]
     rows = []
     for g in W.games:
         gp = P[P.game == g["slug"]]
@@ -232,8 +240,11 @@ def sec_signals(W):
     sn = pd.DataFrame([x for x in L if x["k"] == "snap"])
     if sig.empty: return s + "(no signals)\n\n"
     res = W.resolution()
+    fp = first_polls(); nfp = int((sig.t == sig.game.map(fp)).sum())
+    sig = sig[sig.t != sig.game.map(fp)].copy()
     sig["yes_final"] = sig.market_id.map(res)
     sig["win"] = np.where(sig.side == 0, sig.yes_final, 1 - sig.yes_final)
+    s += f"- {nfp} signals from each game's first poll after the restart were excluded (stale-backlog states).\n"
     s += f"- Signals logged: {len(sig):,} ({sig.market_id.nunique()} distinct markets, {sig.game.nunique()} games); resolved: {sig.yes_final.notna().mean():.0%}\n"
     s += "- Signal = ESPN play whose model probability for a side is above the config's p_min (C1_LOCK_NONML p>=0.97, edge 1c, types total/spread/1H; C2 p>=0.95 edge 2c incl. moneyline; C3 exact-only p>=0.99 edge 0.5c).  Limit = p - edge (cap 0.99).  Repeat signals on the same market-side are throttled (>=20 s apart, max 8, stop after the first fill at +0).\n\n"
     cnt = sig.groupby(["cfg", "mtype"]).size().unstack(0).fillna(0).astype(int).reset_index()
@@ -404,9 +415,45 @@ def sec_sports(W):
             recv, raw = l.split("\t", 1); x = json.loads(raw); x["_recv"] = int(recv); rows.append(x)
         except Exception: pass
     if not rows: return s + "(no NBA messages captured)\n\n"
-    D = pd.DataFrame(rows)
-    s += f"- NBA messages captured: {len(D):,}; fields: {sorted(D.columns)}\n"
-    s += "- Sample messages:\n```\n" + "\n".join(json.dumps({k: v for k, v in r.items() if not (isinstance(v, float) and math.isnan(v))})[:300] for r in rows[:3]) + "\n```\n"
+    D = pd.DataFrame(rows).sort_values("_recv")
+    s += "- Endpoint `wss://sports-api.polymarket.com/ws` needs no subscription message; it pushes JSON for all sports (NBA rows have `leagueAbbreviation=nba`, `gameId` = the Gamma event gameId, `homeTeam`, `awayTeam`, `status`, `score` \"a-b\", `period` (Q1..Q4/End Qn/HT/FT), `elapsed` (clock mm:ss, often empty), `live`, `ended`).\n"
+    s += f"- NBA messages captured: {len(D):,} for {D.gameId.nunique()} games.  Sample:\n```\n" + "\n".join(json.dumps({k: v for k, v in r.items() if not (isinstance(v, float) and math.isnan(v))})[:260] for r in rows[:2]) + "\n```\n"
+    # score-change timeline per game vs ESPN
+    P = pd.DataFrame(jl("espn"))
+    if P.empty: return s + "\n"
+    fp = first_polls(); P = P[(P.recv != P.game.map(fp)) & (P.scoring == True)]
+    gid = {str(g["poly_game_id"]): g for g in W.games}
+    res = []
+    for g_, d in D.groupby("gameId"):
+        g = gid.get(str(int(g_))) if not pd.isna(g_) else None
+        if g is None: continue
+        d = d.drop_duplicates("score")
+        sc = {}
+        for r in d.itertuples():
+            try: a, b = [int(x) for x in str(r.score).split("-")]
+            except Exception: continue
+            sc.setdefault(a + b, r._recv if hasattr(r, "_recv") else None)
+        e = P[P.game == g["slug"]].sort_values("ord")
+        e = e.drop_duplicates(e.hs.add(e.as_).name if False else "ord")
+        tot = (e.hs + e.as_)
+        e = e.assign(tot=tot).drop_duplicates("tot", keep="first")
+        for r in e.itertuples():
+            ts = sc.get(int(r.tot))
+            if ts is not None: res.append(dict(game=g["slug"], tot=int(r.tot), espn_recv=r.recv, espn_wc=r.wc, sports_recv=ts, sports_minus_espn_recv_s=(ts - r.recv) / 1000, sports_minus_wc_s=None if pd.isna(r.wc) else (ts - r.wc) / 1000))
+    R_ = pd.DataFrame(res)
+    if len(R_):
+        R_.to_csv(f"{RES}/sports_vs_espn.csv", index=False)
+        s += f"\n### Score-change timing: first Polymarket sports-feed message showing a new total vs. our ESPN receive of the play that produced it (n={len(R_)} score changes)\n\n"
+        s += "- sports_recv - espn_recv (s; positive = Polymarket's feed is LATER than ESPN summary polling): " + json.dumps({k: round(v, 2) for k, v in q(R_.sports_minus_espn_recv_s).items()}) + "\n"
+        s += "- sports_recv - ESPN wallclock (s): " + json.dumps({k: round(v, 2) for k, v in q(R_.sports_minus_wc_s.dropna()).items()}) + "\n"
+        s += f"- share of score changes where the sports feed arrived before our ESPN poll: {(R_.sports_minus_espn_recv_s < 0).mean():.0%}\n"
+        bp = f"{RES}/book_vs_espn_plays.csv"
+        if os.path.exists(bp):
+            B = pd.read_csv(bp)
+            B = B.merge(R_.rename(columns={"espn_recv": "recv"})[["game", "recv", "sports_recv"]], on=["game", "recv"], how="inner")
+            if len(B):
+                B["t_half_minus_sports"] = (B.recv + B.t_half_minus_recv * 1000 - B.sports_recv) / 1000
+                s += f"- vs book moves (n={len(B)} plays with >=2c moneyline move): book covered half the move relative to the sports-feed arrival (s; negative = book moved before the sports feed): " + json.dumps({k: round(v, 2) for k, v in q(B.t_half_minus_sports).items()}) + "\n"
     return s + "\n"
 
 def report():

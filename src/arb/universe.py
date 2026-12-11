@@ -246,6 +246,19 @@ def tokens_of(q):
     return toks
 
 
+def dir_match(w, mq, p):
+    """direction word must sit immediately next to the VARYING placeholder at index p of the masked question:
+    prefix words ('above @', 'dip to @') or suffix qualifiers ('@ (high)', '@ or higher')."""
+    before, after = mq[:p], mq[p + 1:]
+    if w.startswith("(") or w.startswith("or "):
+        return re.match(r"\s*" + re.escape(w), after) is not None
+    return re.search(r"(?<!\w)" + re.escape(w) + r"\s*(?:to\s+)?$", before) is not None
+
+
+def mq_pos_v(mq, vi):
+    return [i for i, ch in enumerate(mq) if ch == "@"][vi]
+
+
 def text_axes(ev):
     """Generic one-varying-token ladders inside a non-game event. Strict: identical masked question, same
     description mask, same resolution source, same endDate for numeric ladders."""
@@ -278,10 +291,14 @@ def text_axes(ev):
             continue
         kind = kinds.pop()
         mq = key[0].lower()
-        up = [w for w in UP_WORDS if w in mq]
-        dn = [w for w in DOWN_WORDS if w in mq]
+        pos = [i for i, ch in enumerate(mq) if ch == "@"]
+        if len(pos) != n or "@" in ev["markets"][lst[0][0]]["q"]:
+            continue
+        pv = pos[vi]
+        up = [w for w in UP_WORDS if dir_match(w, mq, pv)]
+        dn = [w for w in DOWN_WORDS if dir_match(w, mq, pv)]
         if kind == "d":
-            if not re.search(r"\b(by|before)\b\s*@", mq):
+            if not re.search(r"(?<!\w)(by|before)\s*$", mq[:mq_pos_v(mq, vi)]):
                 continue
             direction = "D"          # Yes = T <= date  => lower thr (earlier) implies higher thr
         else:

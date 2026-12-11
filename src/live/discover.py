@@ -95,10 +95,27 @@ def main():
                            min_size=mm.get("orderMinSize"), accepting=mm.get("acceptingOrders")))
         games.append(dict(slug=e["slug"], event_id=e["id"], poly_game_id=e.get("gameId"), start=e["startTime"], away=a, home=h,
                           away_name=away_t["name"], home_name=home_t["name"], markets=mk, **ei))
-    pg = pregame_for([{k: gm[k] for k in ("espn_id", "h_id", "a_id", "date_utc")} for gm in games])
-    for gm in games:
-        gm["p0"] = float(pg.at[gm["espn_id"], "p0"]); gm["pre_total"] = float(pg.at[gm["espn_id"], "pre_total"])
+    try:
+        pg = pregame_for([{k: gm[k] for k in ("espn_id", "h_id", "a_id", "date_utc")} for gm in games])
+        for gm in games:
+            gm["p0"] = float(pg.at[gm["espn_id"], "p0"]); gm["pre_total"] = float(pg.at[gm["espn_id"], "pre_total"]); gm["pregame_src"] = "elo"
+    except Exception as ex:
+        print("no corpus -> ESPN pickcenter pregame lines", repr(ex)[:80])
+        from scipy.stats import norm
+        for gm in games:
+            gm["p0"], gm["pre_total"], gm["pregame_src"] = 0.5, 226.0, "default"
+            try:
+                j = requests.get("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=" + gm["espn_id"], headers=UA, timeout=30).json()
+                pc = (j.get("pickcenter") or [{}])[0]
+                if pc.get("overUnder"): gm["pre_total"] = float(pc["overUnder"])
+                hm = (pc.get("homeTeamOdds") or {}).get("moneyLine"); am = (pc.get("awayTeamOdds") or {}).get("moneyLine")
+                def imp(x): return 100 / (x + 100) if x > 0 else -x / (-x + 100)
+                if hm is not None and am is not None: gm["p0"] = imp(hm) / (imp(hm) + imp(am)); gm["pregame_src"] = "espn_pickcenter"
+                elif pc.get("spread") is not None:  # spread = home line (negative if home favoured)
+                    gm["p0"] = float(norm.cdf(-float(pc["spread"]) / 12.0)); gm["pregame_src"] = "espn_spread"
+            except Exception as e2: print("pickcenter fail", gm["slug"], e2)
         gm["n_markets"] = len(gm["markets"])
+    for gm in games: gm["n_markets"] = len(gm["markets"])
     games.sort(key=lambda x: x["start"])
     json.dump(games, open(f"{DATA}/tonight.json", "w"))
     for gm in games:

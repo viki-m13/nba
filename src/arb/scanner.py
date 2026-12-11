@@ -416,7 +416,7 @@ class Tracker:
     @staticmethod
     def slim(d):
         return {k: (round(v, 5) if isinstance(v, float) else v) for k, v in d.items()
-                if k in ("profit", "shares", "capital", "pct", "fees", "ev_ps", "ev_total", "m0", "pmid")}
+                if k in ("profit", "shares", "capital", "pct", "fees", "ev_ps", "ev_total", "m0", "pmid", "leg_cost", "minshares")}
 
     def checkpoint(self):
         with self.lock:
@@ -466,7 +466,7 @@ def make_opp(typ, variant, cat, title, toks, sells, bks, fes, r, V, end_ts, real
     d = dict(typ=typ, variant=variant, cat=cat, title=title, toks=toks, sells=sells, nlegs=len(toks), profit=r["profit"], shares=r["shares"],
              capital=cap, pct=r["profit"] / cap, fees=r["fees"], px_first=r["px_first"], leg_ts=[b[1] for b in bks],
              start_est=max(b[1] for b in bks) / 1000.0, end_ts=end_ts, realize=realize, skew=None, V=V, extra=extra,
-             fee_desc=[list(f[:3]) for f in fes], minshares=ms)
+             fee_desc=[list(f[:3]) for f in fes], minshares=ms, leg_cost=[round(c, 3) for c in r["leg_cost"]])
     if ev_ps is not None:
         d["ev_ps"] = ev_ps
         d["ev_total"] = r["profit"]
@@ -535,10 +535,11 @@ def eval_t2(sid, now):
     ytoks = [U.M[mi]["t"][0] for mi in mis]
     ntoks = [U.M[mi]["t"][1] for mi in mis]
     end_ts = max((end_of_market(U.M[mi], ev) or 0) for mi in mis) or ev.get("end")
+    xtra = dict(slug=ev["slug"], n=N, outcomes=[U.M[mi]["q"][:50] for mi in mis[:14]], p0sum=round(ns["p0sum"], 3))
     sk = skY
     if skY is not None and all(b[2] for b in bys) and sum(b[2][0][0] for b in bys) < 1.0:
         r = walk([L(b[2], fe) for b, fe in zip(bys, fes)], 1.0)
-        d = make_opp("T2A", "locked", ev["cat"], ev["title"], ytoks, [False] * N, bys, fes, r, 1.0, end_ts, "at_resolution")
+        d = make_opp("T2A", "locked", ev["cat"], ev["title"], ytoks, [False] * N, bys, fes, r, 1.0, end_ts, "at_resolution", extra=xtra)
         if d:
             d["skew"] = sk
             found["T2A|" + sid] = d
@@ -546,14 +547,14 @@ def eval_t2(sid, now):
     if skN is not None and all(b[2] for b in bnos) and sum(b[2][0][0] for b in bnos) < N - 1:
         r = walk([L(b[2], fe) for b, fe in zip(bnos, fes)], float(N - 1))
         d = make_opp("T2B", "locked", ev["cat"], ev["title"], ntoks, [False] * N, bnos, fes, r, float(N - 1), end_ts,
-                     "convert_instant_unverified_else_at_resolution")
+                     "convert_instant_unverified_else_at_resolution", extra=xtra)
         if d:
             d["skew"] = sk
             found["T2B|" + sid] = d
     sk = skY
     if skY is not None and all(b[3] for b in bys) and sum(b[3][0][0] for b in bys) > 1.0:
         r = walk([L(b[3], fe, True) for b, fe in zip(bys, fes)], -1.0)
-        d = make_opp("T2C", "locked", ev["cat"], ev["title"], ytoks, [True] * N, bys, fes, r, -1.0, None, "instant_split_convert_sell")
+        d = make_opp("T2C", "locked", ev["cat"], ev["title"], ytoks, [True] * N, bys, fes, r, -1.0, None, "instant_split_convert_sell", extra=xtra)
         if d:
             d["skew"] = sk
             found["T2C|" + sid] = d
@@ -587,15 +588,16 @@ def eval_t3(sid, now):
     m = (aU + fU)[:, None] + (aD + fD)[None, :]
     tU = np.array([b[0] for b in bu])
     tD = np.array([b[0] for b in bd])
-    tmax = np.maximum(np.maximum(tU[:, None], tD[None, :]), tU[None, :])
-    tmin = np.minimum(np.minimum(tU[:, None], tD[None, :]), tU[None, :])
+    tmax = np.maximum(tU[:, None], tD[None, :])
+    tmin = np.minimum(tU[:, None], tD[None, :])
     valid = (thr[:, None] <= thr[None, :]) & ~np.eye(n, dtype=bool) & ~np.isnan(m) & ((tmax - tmin) <= SKEW_MAX)
+    midfresh = np.abs(tU[None, :] - tmax) <= SKEW_MAX          # rung-a YES book (only used for P(middle)) must also be recent
     cand = valid & (m < NEAR_MAX_COST + 1e-9)
     if not cand.any():
         return {}
     ev = U.E[U.M[mis[0]]["ei"]]
     P = mU[:, None] - mU[None, :]
-    EV = 1.0 + P - m
+    EV = np.where(midfresh, 1.0 + P - m, np.nan)
     # stats of near-middle candidates (cost >= 1)
     nearmask = cand & (m >= 1.0)
     nn = int(nearmask.sum())
@@ -627,7 +629,8 @@ def eval_t3(sid, now):
             d = make_opp("T3", "locked", ev["cat"], ev["title"], toks, [False, False], legs_b, legs_fe, r, 1.0, end_ts,
                          "at_resolution_of_later_leg", extra=extra, pmid=None)
             if d:
-                d["skew"] = float(max(tU[i], tD[j], tU[j]) - min(tU[i], tD[j], tU[j]))
+                d["skew"] = float(abs(tU[i] - tD[j]))
+                d["aux"] = [tu[j]]
                 found[k + "|L"] = d
         else:
             e = float(EV[i, j])
@@ -640,7 +643,8 @@ def eval_t3(sid, now):
                 d = make_opp("T3", "near", ev["cat"], ev["title"], toks, [False, False], legs_b, legs_fe, r, 1.0 + pm, end_ts,
                              "at_resolution_of_later_leg", extra=extra, ev_ps=e, pmid=pm, m0=mm)
                 if d:
-                    d["skew"] = sk
+                    d["skew"] = float(abs(tU[i] - tD[j]))
+                    d["aux"] = [tu[j]]
                     found[k + "|N"] = d
     return found
 
@@ -823,7 +827,7 @@ def watcher():
         due.sort(key=lambda r: (r["variant"] != "locked", r["next_chk"]))
         toks, take = [], []
         for r in due:
-            tk = r["d0"]["toks"]
+            tk = r["d0"]["toks"] + r["d0"].get("aux", [])
             if len(toks) + len(tk) > BATCH:
                 break
             toks += tk
