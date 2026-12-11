@@ -112,7 +112,7 @@ def main():
     A = R.append
     A("# Polymarket locked-profit scan: ARB_REPORT\n")
     A("**PAPER ONLY.** No orders were placed, no wallet/keys touched. All numbers come from visible order books (Polymarket CLOB `/books`, `/prices`) and Gamma metadata; fees from each market's `feeSchedule`.\n")
-    A("**What had to be redone / what is missing:** the session's container was reset mid-task (all earlier scan data, processes and uncommitted files were lost), so the supervisor, monitor, report script and FACTS were re-created and the scanner patches re-applied, and the scan was restarted from scratch at 01:42 UTC 2026-12-11 (~%.1f h of data here, not the full 18 h originally requested if shorter); the historical trade-tape indication was skipped because the fill data is not available in this container.\n" % (days * 24))
+    A("**What had to be redone / what is missing:** the session's container was reset mid-task (all earlier scan data, processes and uncommitted files were lost), so the supervisor, monitor, report script and FACTS were re-created and the scanner patches re-applied, and the scan was restarted from scratch at 01:42 UTC 2026-12-11 (only ~%.1f h of data: the machine restarted at ~05:50 UTC and killed the scanner, so the scan covers ~4 h, NOT the 12-18 h requested; $/day figures are extrapolated from this ~4 h window and are indicative only); the historical trade-tape indication was skipped because the fill data is not available in this container.\n" % (days * 24))
     A("## 1. Coverage\n")
     A(md_table(["item", "value"], [
         ["scan start (UTC)", t0], ["scan end / last status (UTC)", st["utc"]], ["observed duration (h)", "%.2f" % (days * 24)],
