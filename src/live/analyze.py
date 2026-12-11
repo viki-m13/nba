@@ -448,7 +448,7 @@ def sec_sports(W):
             recv, raw = l.split("\t", 1); x = json.loads(raw); x["_recv"] = int(recv); rows.append(x)
         except Exception: pass
     if not rows: return s + "(no NBA messages captured)\n\n"
-    D = pd.DataFrame(rows).sort_values("_recv")
+    D = pd.DataFrame(rows).rename(columns={"_recv": "recv_"}).sort_values("recv_")
     s += "- Endpoint `wss://sports-api.polymarket.com/ws` needs no subscription message; it pushes JSON for all sports (NBA rows have `leagueAbbreviation=nba`, `gameId` = the Gamma event gameId, `homeTeam`, `awayTeam`, `status`, `score` \"a-b\", `period` (Q1..Q4/End Qn/HT/FT), `elapsed` (clock mm:ss, often empty), `live`, `ended`).\n"
     s += f"- NBA messages captured: {len(D):,} for {D.gameId.nunique()} games.  Sample:\n```\n" + "\n".join(json.dumps({k: v for k, v in r.items() if not (isinstance(v, float) and math.isnan(v))})[:260] for r in rows[:2]) + "\n```\n"
     # score-change timeline per game vs ESPN
@@ -465,7 +465,7 @@ def sec_sports(W):
         for r in d.itertuples():
             try: a, b = [int(x) for x in str(r.score).split("-")]
             except Exception: continue
-            sc.setdefault(a + b, r._recv if hasattr(r, "_recv") else None)
+            sc.setdefault(a + b, r.recv_)
         e = P[P.game == g["slug"]].sort_values("ord")
         e = e.drop_duplicates(e.hs.add(e.as_).name if False else "ord")
         tot = (e.hs + e.as_)
