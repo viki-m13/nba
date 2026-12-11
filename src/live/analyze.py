@@ -489,10 +489,29 @@ def sec_sports(W):
                 s += f"- vs book moves (n={len(B)} plays with >=2c moneyline move): book covered half the move relative to the sports-feed arrival (s; negative = book moved before the sports feed): " + json.dumps({k: round(v, 2) for k, v in q(B.t_half_minus_sports).items()}) + "\n"
     return s + "\n"
 
+def sec_handcheck(W):
+    s = "## 4b. Hand-check of C3 (exact-state) signals end to end\n\n"
+    res = W.resolution(); fx = fix1()
+    L = jl("signals"); sig = pd.DataFrame([x for x in L if x["k"] == "sig"]); sn = pd.DataFrame([x for x in L if x["k"] == "snap" and x["off"] == "0"])
+    if sig.empty: return s + "(none)\n\n"
+    m = sig.merge(sn[["sid", "ask", "ask_sz"]], on="sid")
+    a = m[(m.cfg == "C3") & (m.t >= fx) & m.market_id.isin(res.keys()) & m.ask.notna()].drop_duplicates("market_id")
+    a = pd.concat([a[a.mtype == "total"].head(1), a[a.mtype == "spread"].head(1), a[a.mtype.str.startswith("1h")].head(1), a.head(3)]).drop_duplicates("sid").head(3)
+    for r in a.itertuples():
+        mk = W.mk[r.market_id]; tok = mk["yes_token"] if r.side == 0 else mk["no_token"]
+        s += (f"- `{r.sid}` {r.game}: **{mk['question']}** (YES token = '{mk['yes_outcome']}', NO token = '{mk['no_outcome']}').  Play: \"{r.play_text}\", period {r.period}, clock {r.clock:.0f}s, score home {r.hs:.0f} - away {r.as_:.0f}.  "
+              f"Model P(side) = {r.p:.3f} (exact={r.exact}), side = {'YES' if r.side == 0 else 'NO'} token (id matches market: {r.tok == tok}), best ask at +0 = {r.ask} (size {r.ask_sz}), limit {r.limit}.  Gamma yes_final = {res[r.market_id]} -> side wins = {res[r.market_id] if r.side == 0 else 1 - res[r.market_id]}.\n")
+    b = m[(m.cfg == "C3") & (m.t < fx) & m.mtype.str.startswith("1h") & m.market_id.isin(res.keys()) & (m.ask < 0.05)].head(1)
+    for r in b.itertuples():
+        mk = W.mk[r.market_id]
+        s += (f"- **Bug example (pre-fix, excluded from results)**: {r.game} {mk['question']}; play period {r.period} clock {r.clock:.0f}s score {r.hs:.0f}-{r.as_:.0f}; the model said P(side)={r.p} (exact) but the book asked {r.ask} and Gamma resolved yes_final={res[r.market_id]}.  "
+              "Cause: the live frame left the halftime score NaN until a period-3 play existed, so every 'exact 1H' comparison evaluated False and flipped the signal to the opposite token.  Token/outcome orientation (YES=outcome[0]) was verified correct in the examples above.\n")
+    return s + "\n"
+
 def report():
     W = World()
     parts = ["# LIVE_NIGHT1 - paper-only live recorder, NBA night of 2026-12-10/11 (UTC)\n\nPaper only: no orders were placed, no wallet/keys used.  Public read-only endpoints: Gamma, CLOB market websocket, Polymarket sports websocket, ESPN summary.\n\n"]
-    for f in (sec_coverage, sec_espn, sec_book_vs_espn, sec_signals, sec_xm, sec_sports):
+    for f in (sec_coverage, sec_espn, sec_book_vs_espn, sec_signals, sec_handcheck, sec_xm, sec_sports):
         try: parts.append(f(W))
         except Exception as e:
             import traceback; parts.append(f"## {f.__name__}\n\nFAILED: {e}\n```\n{traceback.format_exc()[-800:]}\n```\n\n")
