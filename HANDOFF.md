@@ -85,6 +85,22 @@ For the 55 near-settled total signals with an ask <= limit at the Polymarket-fee
 Limits: one night, 9 games, all 55 won (no loss observed yet). The ask staying at the same price may be a refreshed order,
 which is still fillable. Our own order would remove liquidity; at $50 per fill vs median ~300 shares at the best level this is small.
 
+
+### Conservative live projection with our own buying modelled (L2, `src/totals/l2_projection.py`)
+Assumption (user's instruction): every NBA game day looks like the recorded night 2026-12-11 (4.0 fillable bets per game).
+Modelled: our order walks the real ask ladder (own price impact), book taken 250 ms after the signal (52/55 still fillable),
++0.5c per share, taker fee at the current sports rate 5% x p(1-p) per level, 5-share minimum, capital locked until the next
+game day, real schedule Nov 2025-Dec 2026 (265 game days, 1,665 games), 300 Monte Carlo paths.
+Win rates: 99.2% (backtest), **98.0% (conservative, headline)**, 97.0% (stress). Break-even = 96.0% (avg all-in cost 96.0c/share).
+Correlated stress: a losing game loses ALL its bets.
+- Depth <= our limit per bet: median ~$900 (p25 ~$235), far more than the trade-print backtest implied.
+- Fixed $50 per bet: $1.57 / $0.99 / $0.50 profit per bet -> ~$40 / **~$25** / ~$12 per game day (`l2_projection_fixed50.csv`).
+- Sizing rule required: cap total exposure per GAME (not per bet). Uncapped 10%-per-bet sizing is ruined by the correlated stress.
+- With a 10%-of-bankroll per-game cap, correlated stress, 98% win (`l2_projection_compound_gamecap.csv`):
+  $100 -> median $637 (+0.70%/game day, 5th pct $259, median max drawdown -24%);
+  $1k -> median $5.6k (+0.65%/day, 5th pct $2.6k, max DD -24%, 95th pct -40%);
+  $10k -> median $31k (+0.43%/day). At 97% win: +0.13 to +0.30%/day with a 7-23% chance of ending below the start.
+
 ### What is unknown until it trades live
 1. Whether fills hold up beyond one recorded night (the L2 check above says the cheap asks usually stay for seconds).
 2. Whether Polymarket's sports feed score is ever transiently wrong the way ESPN's was (wrong scores lose the whole stake).
