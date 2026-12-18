@@ -1,0 +1,50 @@
+=== nba-det-min-2026-03-28  market 1750517  'Spread: Timberwolves (-2.5)'  (YES = min, line -2.5) ===
+strategy spreads_S3 mode=taker dec=T30m side=no D=1774731600 (2026-03-28 21:00:00) limit=0.66 shares=6.7 avg_cost=0.6150 fee=0.048 cost=4.18 pnl=+2.54 won=True
+ESPN final: DET 109 @ MIN 87  (home margin -22)
+YES team margin -22 + line -2.5 = -24.5 -> YES loses; gamma yes_final=0.0; our side no -> WIN; consistent=True
+raw taker rows around D (ts-D, yes_price, size, taker bought YES):
+     -992s  yes_price=0.410  size=  121.95  tby=True
+     -770s  yes_price=0.400  size=   42.18  tby=False
+     -686s  yes_price=0.390  size=   50.00  tby=False
+     -526s  yes_price=0.390  size=   35.00  tby=False
+     -186s  yes_price=0.390  size=  268.81  tby=False
+      +48s  yes_price=0.390  size=   13.43  tby=False
+      +72s  yes_price=0.400  size=   44.53  tby=True
+      +72s  yes_price=0.400  size=  147.62  tby=True
+     +566s  yes_price=0.400  size=  450.00  tby=True
+     +666s  yes_price=0.400  size=   75.00  tby=True
+     +680s  yes_price=0.390  size=  100.00  tby=False
+     +838s  yes_price=0.390  size=   16.39  tby=False
+     +838s  yes_price=0.400  size=    6.68  tby=True
+     +838s  yes_price=0.400  size=   62.17  tby=True
+first qualifying print: +48s cost/share 0.610 size 13.4 -> our fill avg cost 0.6150 (= print + 0.005 slip), shares<=50% of print: True
+
+=== nba-dal-sas-2026-11-04  market 6625064  'Spread: Spurs (-15.5)'  (YES = sas, line -15.5) ===
+strategy spreads_S0 mode=maker dec=T2h side=no D=1793838600 (2026-11-05 00:30:00) limit=0.61 shares=62.5 avg_cost=0.6100 fee=0.000 cost=38.12 pnl=+24.38 won=True
+ESPN final: DAL 111 @ SA 112  (home margin +1)
+YES team margin +1 + line -15.5 = -14.5 -> YES loses; gamma yes_final=0.0; our side no -> WIN; consistent=True
+raw taker rows around D (ts-D, yes_price, size, taker bought YES):
+      +18s  yes_price=0.390  size=  332.00  tby=False
+    +3327s  yes_price=0.400  size=  125.00  tby=True
+qualifying trade-through prints after D: 1; first (3327, 0.6, 125.0); filled shares 62.5 at limit 0.61
+
+=== nba-mia-okc-2026-01-11  market 1156448  'Spread: Thunder (-14.5)'  (YES = okc, line -14.5) ===
+strategy spreads_S3 mode=maker dec=T30m side=no D=1768174200 (2026-01-11 23:30:00) limit=0.58 shares=86.2 avg_cost=0.5800 fee=0.000 cost=50.00 pnl=+36.21 won=True
+ESPN final: MIA 112 @ OKC 124  (home margin +12)
+YES team margin +12 + line -14.5 = -2.5 -> YES loses; gamma yes_final=0.0; our side no -> WIN; consistent=True
+raw taker rows around D (ts-D, yes_price, size, taker bought YES):
+    -1672s  yes_price=0.510  size=   71.80  tby=False
+    -1630s  yes_price=0.491  size=   98.14  tby=False
+    -1562s  yes_price=0.490  size=  403.73  tby=False
+    -1404s  yes_price=0.510  size=   54.00  tby=True
+    -1378s  yes_price=0.510  size=    9.00  tby=True
+    -1362s  yes_price=0.490  size=    1.96  tby=False
+    -1322s  yes_price=0.490  size=   20.46  tby=False
+    -1024s  yes_price=0.500  size=  200.68  tby=True
+    -1014s  yes_price=0.500  size=   13.00  tby=True
+     -984s  yes_price=0.500  size=  300.00  tby=True
+     -602s  yes_price=0.500  size=   26.80  tby=True
+     -596s  yes_price=0.500  size=    2.00  tby=True
+     -546s  yes_price=0.500  size=   92.00  tby=True
+     -520s  yes_price=0.500  size= 1136.76  tby=True
+qualifying trade-through prints after D: 228; first (4, 0.5, 142.44000244140625); filled shares 86.2 at limit 0.58

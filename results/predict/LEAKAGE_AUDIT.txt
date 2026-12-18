@@ -1,0 +1,17 @@
+PASS  ratings pre_margin/exp_total of game 401705258 unchanged when its own result and all later games are removed
+PASS  ratings pre_margin/exp_total of game 401655088 unchanged when its own result and all later games are removed
+PASS  ratings pre_margin/exp_total of game 401469211 unchanged when its own result and all later games are removed
+PASS  ratings pre_margin/exp_total of game 401545234 unchanged when its own result and all later games are removed
+PASS  ratings pre_margin/exp_total of game 401810564 unchanged when its own result and all later games are removed
+PASS  hparams/sched/avail/props fit cutoff 2025-10-01 precedes first DEV game 2025-10-21
+PASS  moneyline: D is exactly start-24h/-2h/-30m for all 4560 rows
+PASS  moneyline: independent recomputation of decision price from prints with ts <= D matches for 300 sampled rows; no print after D used
+PASS  spreads: D is exactly start-24h/-2h/-30m for all 44625 rows
+PASS  spreads: independent recomputation of decision price from prints with ts <= D matches for 300 sampled rows; no print after D used
+PASS  total: D is exactly start-24h/-2h/-30m for all 53334 rows
+PASS  total: independent recomputation of decision price from prints with ts <= D matches for 300 sampled rows; no print after D used
+PASS  props: history window of 200 sampled markets contains only games with tip < game start
+NOTE  ingame: D = play wall-clock + 45 s (ingame.py DELAY), price = VWAP of prints in (D-20 s, D]; fills only from prints with ts >= D (+ market secondsDelay) - structural, checked by code reading + hand check, not by an automated assertion.
+NOTE  stacks: VAL uses a fit on DEV rows only; TEST uses DEV+VAL rows (final_run.stack_for) - structural, by code reading.
+NOTE  DK/ESPN pickcenter line is the stored final line; allowed only at T-30m; up to 30 minutes of late line movement are therefore potentially leaked (variant S3).
+NOTE  no timestamped historical injury report available; availability proxy uses only the team previous game box score.
