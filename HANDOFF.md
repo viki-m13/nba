@@ -129,3 +129,15 @@ Engine and fee/fill rules shared with `src/strat/` and `src/exec/`. Public endpo
 
 Polymarket execution facts (fees, tick, min size, platform delays, resolution): `results/exec/EXECUTION_FACTS.md`.
 Dataset notes: `results/poly/REPORT.md`. Original pre-registration: `PREREG.md`.
+
+### Re-check 2026-12-19 (after the soccer result was withdrawn)
+- **38% of the backtest profit ($204 of $540) came from 29 fills below 90¢** on outcomes the model rated ≥97% (some at
+  3.5–45¢). Live, a price that far below fair means the market (≈22 s ahead of our feed) disagrees — the exact situation
+  where we would be wrong. **Use a floor: only buy at ≥ 90¢.** Safe version: 564 trades, 4 losses (99.3%), +$336
+  (≈ $1.34 per game day at $50/trade), +2.2¢/share, Sharpe 6.0. Chart: `results/totals/NBA_TOTALS_EQUITY_SAFE.png`.
+- **Live score feeds correct themselves.** On the recorded night the Polymarket sports feed removed points 24 times in
+  13 games (5–12 s after showing them; ESPN live feed 5 times). 8 of those briefly pushed a total over a line. None had a
+  cheap ask and all those Overs won anyway, but historical ESPN data is already corrected, so the backtest cannot see this.
+  **Use a stability guard: act only on a score that has stood ≥ 15 s.**
+- Soccer locks were withdrawn for the same hidden-reversal reason (VAR); NBA exact locks: 662/662 won in the tape check.
+- The 5 backtest losses were all model near-locks (not exact locks); exact locks 28/28 won.
