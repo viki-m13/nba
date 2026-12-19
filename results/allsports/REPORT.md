@@ -1,3 +1,5 @@
+> **⚠️ 2026-12-19 CORRECTION — soccer result WITHDRAWN.** The soccer "lock" profits are survivorship bias: ESPN drops goals later disallowed by VAR, and cheap offers cluster on exactly those goals. See `REVIEW_FILLS.md`.
+
 # All-sports extension of the NBA "near-settled" strategy: REPORT
 
 BACKTEST ONLY. No orders, wallets or keys were used. Rules, configs and code hashes are in SPEC.md (written before any VAL/TEST number; two post-hoc items are disclosed in SPEC sections 8 and 9).
