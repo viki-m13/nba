@@ -1,0 +1,407 @@
+HAND CHECK - PASSING strata
+
+====================================================================================================
+arg | arg-aaj-tig-2026-10-03 | AA Argentinos Juniors vs. CA Tigre: Both Teams to Score | type both_teams_to_score line None | stratum btts_lock (lock) | split TEST
+kickoff 2026-10-04 22:15:00 UTC ; outcomes ["Yes", "No"] ; resolved prices ["1", "0"] ; closedTime 2026-10-05 00:31:02+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-10-04 22:14:33 HT 2026-10-04 23:05:53 2H 2026-10-04 23:22:20 end 2026-10-05 00:14:14; goals (wallclock, home, away, period): 22:20:08 1-0 p1; 22:56:19 2-0 p1; 23:34:08 2-1 p2
+ESPN final regulation (2, 1), 1H (2, 0), header final 2-1
+signal t = 2026-10-04 23:34:44 (kick+4784s), model p 1.0000, bought outcome index 0 (Yes), limit-fill print at 2026-10-04 23:35:02 px 0.9500 (cost with 0.5c slip 0.9550, fee 0.0021/sh), 8.0 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(14, 0.97, 15.0), (18, 0.95, 16.0), (20, 0.975, 9.9), (20, 0.967, 15.1)]
+result: win=1; pnl/share = 1 - 0.9550 - 0.0021 = 0.0429; $ = 0.34; holding to closedTime 56 min
+
+====================================================================================================
+arg | arg-aae-gim-2026-10-30 | AA Estudiantes vs. Gimnasia y Esgrima de La Plata: O/U 2.5 | type totals line 2.5 | stratum over_lock (lock) | split TEST
+kickoff 2026-10-30 22:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-10-31 00:17:36.959279+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-10-30 22:00:59 HT 2026-10-30 22:48:12 2H 2026-10-30 23:05:18 end 2026-10-30 23:56:04; goals (wallclock, home, away, period): 22:24:40 0-1 p1; 22:40:54 0-2 p1; 23:13:34 1-2 p2
+ESPN final regulation (1, 2), 1H (0, 2), header final 1-2
+signal t = 2026-10-30 23:14:10 (kick+4450s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-10-30 23:14:13 px 0.9600 (cost with 0.5c slip 0.9650, fee 0.0017/sh), 52.1 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(3, 0.96, 202.0), (3, 0.96, 208.3), (3, 0.96, 426.0), (8, 0.95, 203.2), (30, 0.999, 6.1), (30, 0.999, 1310.0)]
+result: win=1; pnl/share = 1 - 0.9650 - 0.0017 = 0.0333; $ = 1.73; holding to closedTime 63 min
+
+====================================================================================================
+arg | arg-cah-tig-2026-10-30 | CA Huracán vs. CA Tigre: O/U 1.5 | type totals line 1.5 | stratum over_lock (lock) | split TEST
+kickoff 2026-10-30 22:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-10-31 00:17:36.950772+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-10-30 22:01:19 HT 2026-10-30 22:50:50 2H 2026-10-30 23:07:17 end 2026-10-31 00:00:20; goals (wallclock, home, away, period): 23:10:04 0-1 p2; 23:59:03 0-2 p2
+ESPN final regulation (0, 2), 1H (0, 0), header final 0-2
+signal t = 2026-10-30 23:59:39 (kick+7179s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-10-30 23:59:49 px 0.9600 (cost with 0.5c slip 0.9650, fee 0.0017/sh), 12.0 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-17, 0.99, 9.0), (-2, 0.98, 80.0), (1, 0.99, 303.0), (7, 0.99, 1.0), (10, 0.96, 24.0), (15, 0.98, 45.0), (15, 0.98, 2316.7), (15, 0.98, 1020.0), (15, 0.98, 55.0), (15, 0.973, 1000.0)]
+result: win=1; pnl/share = 1 - 0.9650 - 0.0017 = 0.0333; $ = 0.40; holding to closedTime 18 min
+
+====================================================================================================
+bra | bra-sao-cre-2026-11-26 | São Paulo FC vs. Clube do Remo: O/U 2.5 | type totals line 2.5 | stratum over_lock (lock) | split TEST
+kickoff 2026-11-26 23:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-11-27 03:05:44.93367+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-11-26 23:01:01 HT 2026-11-26 23:50:02 2H 2026-11-27 00:08:44 end 2026-11-27 01:00:49; goals (wallclock, home, away, period): 23:39:27 1-0 p1; 00:18:24 1-1 p2; 00:50:03 2-1 p2; 00:57:58 3-1 p2
+ESPN final regulation (3, 1), 1H (1, 0), header final 3-1
+signal t = 2026-11-27 00:50:39 (kick+6639s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-11-27 00:50:40 px 0.8400 (cost with 0.5c slip 0.8450, fee 0.0065/sh), 59.5 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-17, 0.91, 109.9), (-17, 0.91, 152.3), (-17, 0.91, 7.2), (-14, 0.896, 18.5), (-12, 0.915, 551.1), (-5, 0.914, 661.0), (1, 0.84, 185.6), (1, 0.84, 127.1), (1, 0.832, 7.0), (1, 0.84, 256.7), (1, 0.83, 53.2), (3, 0.73, 1.5), (3, 0.78, 12.0), (7, 0.54, 223.5)]
+result: win=1; pnl/share = 1 - 0.8450 - 0.0065 = 0.1485; $ = 8.84; holding to closedTime 135 min
+
+====================================================================================================
+bra | bra-bah-cre-2026-09-14 | EC Bahia vs. Clube do Remo: O/U 3.5 | type totals line 3.5 | stratum under_near (near) | split VAL
+kickoff 2026-09-14 23:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["0", "1"] ; closedTime 2026-09-15 03:20:55+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-09-14 23:01:53 HT 2026-09-14 23:51:09 2H 2026-09-15 00:08:07 end 2026-09-15 00:59:57; goals (wallclock, home, away, period): 23:21:24 1-0 p1; 00:53:26 2-0 p2; 00:58:28 2-1 p2
+ESPN final regulation (2, 1), 1H (1, 0), header final 2-1
+signal t = 2026-09-15 00:56:28 (kick+6988s), model p 0.9955, bought outcome index 1 (Under), limit-fill print at 2026-09-15 00:56:36 px 0.7500 (cost with 0.5c slip 0.7550, fee 0.0092/sh), 25.0 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(8, 0.75, 50.0), (8, 0.733, 271.0), (8, 0.72, 277.1), (8, 0.72, 270.0), (9, 0.7, 94.0), (9, 0.751, 278.0), (9, 0.77, 276.0), (11, 0.67, 55.0), (11, 0.727, 321.5), (12, 0.67, 186.6), (14, 0.677, 714.3), (14, 0.681, 714.3), (14, 0.69, 385.2), (17, 0.74, 51.9)]
+result: win=1; pnl/share = 1 - 0.7550 - 0.0092 = 0.2358; $ = 5.89; holding to closedTime 144 min
+
+====================================================================================================
+bra | bra-cap-cre-2026-11-22 | CA Paranaense vs. Clube do Remo: O/U 5.5 | type totals line 5.5 | stratum over_lock (lock) | split TEST
+kickoff 2026-11-22 19:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-11-22 23:02:49.762648+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-11-22 19:00:51 HT 2026-11-22 19:51:52 2H 2026-11-22 20:09:22 end 2026-11-22 21:00:03; goals (wallclock, home, away, period): 19:09:39 1-0 p1; 19:32:04 2-0 p1; 20:25:34 2-1 p2; 20:32:07 3-1 p2; 20:48:06 4-1 p2; 20:53:59 4-2 p2
+ESPN final regulation (4, 2), 1H (2, 0), header final 4-2
+signal t = 2026-11-22 20:54:35 (kick+6875s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-11-22 20:54:46 px 0.7379 (cost with 0.5c slip 0.7429, fee 0.0096/sh), 67.8 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-9, 0.977, 204.1), (11, 0.738, 480.3), (12, 0.807, 5.6), (15, 0.807, 10.4), (24, 0.913, 303.0), (29, 0.959, 200.0), (30, 0.946, 122.1), (30, 0.94, 272.2), (32, 0.941, 399.9), (32, 0.946, 10.6), (35, 0.95, 2440.5), (35, 0.95, 1049.3), (35, 0.959, 59.5), (36, 0.94, 16.7)]
+result: win=1; pnl/share = 1 - 0.7429 - 0.0096 = 0.2476; $ = 16.78; holding to closedTime 128 min
+
+====================================================================================================
+bun | bun-lei-mai-2026-12-05 | RB Leipzig vs. 1. FSV Mainz 05: O/U 3.5 | type totals line 3.5 | stratum over_lock (lock) | split TEST
+kickoff 2026-12-05 14:30:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-12-05 16:41:26.859136+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-12-05 14:30:11 HT 2026-12-05 15:16:55 2H 2026-12-05 15:34:16 end 2026-12-05 16:25:00; goals (wallclock, home, away, period): 14:32:11 0-1 p1; 14:39:23 1-1 p1; 16:11:15 1-2 p2; 16:14:07 1-3 p2
+ESPN final regulation (1, 3), 1H (1, 1), header final 1-3
+signal t = 2026-12-05 16:14:43 (kick+6283s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-12-05 16:14:52 px 0.9622 (cost with 0.5c slip 0.9672, fee 0.0016/sh), 21.7 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-8, 0.99, 101.0), (-6, 0.99, 85.9), (0, 0.98, 99.8), (9, 0.962, 43.3), (16, 0.97, 10.0), (19, 0.98, 102.0), (19, 0.98, 1.0), (30, 0.98, 10.0)]
+result: win=1; pnl/share = 1 - 0.9672 - 0.0016 = 0.0312; $ = 0.68; holding to closedTime 27 min
+
+====================================================================================================
+bun | bun-hsv-mai-2026-09-06 | Hamburger SV vs. 1. FSV Mainz 05: O/U 4.5 | type totals line 4.5 | stratum over_lock (lock) | split VAL
+kickoff 2026-09-06 13:30:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-09-06 15:48:21+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-09-06 13:30:13 HT 2026-09-06 14:16:21 2H 2026-09-06 14:34:11 end 2026-09-06 15:21:56; goals (wallclock, home, away, period): 13:49:06 0-1 p1; 14:11:01 0-2 p1; 14:36:15 0-3 p2; 15:11:32 0-4 p2; 15:19:46 0-5 p2
+ESPN final regulation (0, 5), 1H (0, 2), header final 0-5
+signal t = 2026-09-06 15:20:22 (kick+6622s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-09-06 15:20:33 px 0.8400 (cost with 0.5c slip 0.8450, fee 0.0065/sh), 59.5 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-19, 0.78, 241.0), (-19, 0.781, 957.3), (-19, 0.88, 10.0), (-13, 0.83, 6.0), (-9, 0.83, 55.0), (-9, 0.83, 55.0), (-7, 0.84, 42.4), (-7, 0.818, 869.3), (-4, 0.79, 21.5), (-4, 0.79, 2.1), (-4, 0.79, 50.0), (-4, 0.79, 41.0), (-4, 0.79, 50.0), (-4, 0.785, 41.0)]
+result: win=1; pnl/share = 1 - 0.8450 - 0.0065 = 0.1485; $ = 8.84; holding to closedTime 28 min
+
+====================================================================================================
+bun | bun-mai-b04-2026-10-10 | 1. FSV Mainz 05 vs. Bayer 04 Leverkusen: O/U 4.5 | type totals line 4.5 | stratum over_lock (lock) | split VAL
+kickoff 2026-10-10 13:30:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-10-10 16:18:16+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-10-10 13:30:07 HT 2026-10-10 14:18:11 2H 2026-10-10 14:34:41 end 2026-10-10 15:25:41; goals (wallclock, home, away, period): 13:34:39 0-1 p1; 13:38:16 0-2 p1; 14:02:13 1-2 p1; 14:11:18 2-2 p1; 14:43:57 2-3 p2; 14:54:25 2-4 p2; 15:21:00 3-4 p2
+ESPN final regulation (3, 4), 1H (2, 2), header final 3-4
+signal t = 2026-10-10 14:44:33 (kick+4473s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-10-10 14:44:37 px 0.9600 (cost with 0.5c slip 0.9650, fee 0.0017/sh), 20.8 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(4, 0.96, 41.7), (12, 0.93, 325.5), (28, 0.82, 243.9), (30, 0.85, 1.2), (30, 0.845, 355.0), (34, 0.87, 6.7)]
+result: win=1; pnl/share = 1 - 0.9650 - 0.0017 = 0.0333; $ = 0.69; holding to closedTime 94 min
+
+====================================================================================================
+elc | elc-der-bir-2026-09-12 | Derby County FC vs. Birmingham City FC: O/U 4.5 | type totals line 4.5 | stratum under_near (near) | split VAL
+kickoff 2026-09-12 11:30:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["0", "1"] ; closedTime 2026-09-12 15:34:48+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-09-12 11:30:07 HT 2026-09-12 12:17:36 2H 2026-09-12 12:32:39 end 2026-09-12 13:34:51; goals (wallclock, home, away, period): 12:09:16 1-0 p1; 12:11:59 1-1 p1; 12:50:39 1-2 p2
+ESPN final regulation (1, 2), 1H (1, 1), header final 1-2
+signal t = 2026-09-12 13:19:20 (kick+6560s), model p 0.9901, bought outcome index 1 (Under), limit-fill print at 2026-09-12 13:19:37 px 0.9460 (cost with 0.5c slip 0.9510, fee 0.0023/sh), 40.0 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(17, 0.946, 80.0)]
+result: win=1; pnl/share = 1 - 0.9510 - 0.0023 = 0.0467; $ = 1.87; holding to closedTime 135 min
+
+====================================================================================================
+elc | elc-bur-der-2026-09-19 | Burnley FC vs. Derby County FC: O/U 2.5 | type totals line 2.5 | stratum under_near (near) | split VAL
+kickoff 2026-09-19 14:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["0", "1"] ; closedTime 2026-09-19 18:42:02+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-09-19 14:01:40 HT 2026-09-19 14:48:41 2H 2026-09-19 15:05:28 end 2026-09-19 15:59:21; goals (wallclock, home, away, period): 14:34:46 1-0 p1; 15:52:33 1-1 p2
+ESPN final regulation (1, 1), 1H (1, 0), header final 1-1
+signal t = 2026-09-19 15:52:49 (kick+6769s), model p 0.9925, bought outcome index 1 (Under), limit-fill print at 2026-09-19 15:52:53 px 0.8500 (cost with 0.5c slip 0.8550, fee 0.0062/sh), 7.5 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(4, 0.85, 15.0), (20, 0.85, 12.5)]
+result: win=1; pnl/share = 1 - 0.8550 - 0.0062 = 0.1388; $ = 1.04; holding to closedTime 169 min
+
+====================================================================================================
+elc | elc-qpr-car-2026-09-02 | Queens Park Rangers FC vs. Cardiff City FC: O/U 4.5 | type totals line 4.5 | stratum under_near (near) | split VAL
+kickoff 2026-09-02 18:45:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["0", "1"] ; closedTime 2026-09-02 22:39:36+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-09-02 18:45:05 HT 2026-09-02 19:31:06 2H 2026-09-02 19:47:12 end 2026-09-02 20:38:19; goals (wallclock, home, away, period): 19:20:36 1-0 p1; 19:54:20 2-0 p2; 20:16:11 2-1 p2
+ESPN final regulation (2, 1), 1H (1, 0), header final 2-1
+signal t = 2026-09-02 20:34:53 (kick+6593s), model p 0.9936, bought outcome index 1 (Under), limit-fill print at 2026-09-02 20:35:01 px 0.5600 (cost with 0.5c slip 0.5650, fee 0.0123/sh), 23.7 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(8, 0.56, 47.4)]
+result: win=1; pnl/share = 1 - 0.5650 - 0.0123 = 0.4227; $ = 10.01; holding to closedTime 125 min
+
+====================================================================================================
+epl | epl-mun-mac-2026-09-13 | Manchester United FC vs. Manchester City FC: O/U 0.5 | type totals line 0.5 | stratum over_lock (lock) | split VAL
+kickoff 2026-09-13 15:30:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-09-13 17:42:30+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-09-13 15:30:23 HT 2026-09-13 16:17:24 2H 2026-09-13 16:32:40 end 2026-09-13 17:23:44; goals (wallclock, home, away, period): 16:47:07 0-1 p2
+ESPN final regulation (0, 1), 1H (0, 0), header final 0-1
+signal t = 2026-09-13 16:47:43 (kick+4663s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-09-13 16:47:46 px 0.7400 (cost with 0.5c slip 0.7450, fee 0.0095/sh), 67.6 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-19, 0.749, 10.0), (-13, 0.761, 89.8), (-13, 0.799, 17.0), (-12, 0.8, 13.0), (-1, 0.736, 25.0), (-1, 0.736, 25.0), (-1, 0.736, 73.7), (0, 0.736, 10.1), (0, 0.735, 5.0), (3, 0.74, 197.1), (3, 0.735, 5.0), (3, 0.736, 6.1), (5, 0.75, 654.7), (18, 0.79, 126.6)]
+result: win=1; pnl/share = 1 - 0.7450 - 0.0095 = 0.2455; $ = 16.59; holding to closedTime 55 min
+
+====================================================================================================
+epl | epl-ast-ful-2026-10-31 | Aston Villa FC vs. Fulham FC: O/U 1.5 | type totals line 1.5 | stratum over_lock (lock) | split TEST
+kickoff 2026-10-31 20:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-10-31 22:14:04.263102+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-10-31 20:01:21 HT 2026-10-31 20:50:21 2H 2026-10-31 21:06:30 end 2026-10-31 21:57:21; goals (wallclock, home, away, period): 20:40:11 1-0 p1; 21:25:10 1-1 p2
+ESPN final regulation (1, 1), 1H (1, 0), header final 1-1
+signal t = 2026-10-31 21:25:46 (kick+5146s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-10-31 21:26:04 px 0.9100 (cost with 0.5c slip 0.9150, fee 0.0039/sh), 5.5 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-18, 0.98, 66.1), (-18, 0.98, 51.0), (-13, 0.99, 4.0), (0, 0.97, 41.2), (18, 0.91, 11.0), (29, 0.899, 290.1), (33, 0.88, 111.1), (33, 0.88, 1098.9)]
+result: win=1; pnl/share = 1 - 0.9150 - 0.0039 = 0.0811; $ = 0.45; holding to closedTime 48 min
+
+====================================================================================================
+epl | epl-mac-che-2026-12-12 | Manchester City FC vs. Chelsea FC: O/U 7.5 | type totals line 7.5 | stratum under_near (near) | split TEST
+kickoff 2026-12-12 17:30:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["0", "1"] ; closedTime 2026-12-12 20:22:46.855379+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-12-12 17:31:09 HT 2026-12-12 18:22:12 2H 2026-12-12 18:38:07 end 2026-12-12 19:34:35; goals (wallclock, home, away, period): 17:50:55 0-1 p1; 18:44:25 1-1 p2; 18:54:16 2-1 p2; 19:07:08 2-2 p2; 19:10:34 2-3 p2; 19:16:17 3-3 p2
+ESPN final regulation (3, 3), 1H (0, 1), header final 3-3
+signal t = 2026-12-12 19:24:48 (kick+6888s), model p 0.9901, bought outcome index 1 (Under), limit-fill print at 2026-12-12 19:24:52 px 0.9297 (cost with 0.5c slip 0.9347, fee 0.0031/sh), 53.8 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-1, 0.923, 30.2), (4, 0.93, 107.6), (5, 0.929, 30.0), (7, 0.927, 5.0), (7, 0.927, 1.4), (7, 0.928, 5.4), (7, 0.929, 5.0), (7, 0.929, 1.4), (7, 0.93, 297.0), (14, 0.938, 30.0), (16, 0.938, 30.0), (16, 0.937, 5.0), (16, 0.938, 1.3), (19, 0.939, 1.1)]
+result: win=1; pnl/share = 1 - 0.9347 - 0.0031 = 0.0622; $ = 3.35; holding to closedTime 58 min
+
+====================================================================================================
+ere | ere-twe-wii-2026-11-22 | FC Twente vs. Willem II Tilburg: O/U 6.5 | type totals line 6.5 | stratum under_near (near) | split TEST
+kickoff 2026-11-22 11:15:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["0", "1"] ; closedTime 2026-11-22 15:10:25.382587+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-11-22 11:18:06 HT 2026-11-22 12:03:07 2H 2026-11-22 12:20:52 end 2026-11-22 13:09:31; goals (wallclock, home, away, period): 12:28:12 0-1 p2; 12:34:07 1-1 p2; 12:57:03 2-1 p2
+ESPN final regulation (2, 1), 1H (0, 0), header final 2-1
+signal t = 2026-11-22 12:40:33 (kick+5133s), model p 0.9970, bought outcome index 1 (Under), limit-fill print at 2026-11-22 12:40:43 px 0.9640 (cost with 0.5c slip 0.9690, fee 0.0015/sh), 25.0 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(10, 0.964, 50.0), (11, 0.969, 32.6)]
+result: win=1; pnl/share = 1 - 0.9690 - 0.0015 = 0.0295; $ = 0.74; holding to closedTime 150 min
+
+====================================================================================================
+ere | ere-exc-utr-2026-09-13 | SBV Excelsior vs. FC Utrecht: O/U 1.5 | type totals line 1.5 | stratum over_lock (lock) | split VAL
+kickoff 2026-09-13 10:15:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-09-13 14:11:55+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-09-13 10:16:23 HT 2026-09-13 11:02:26 2H 2026-09-13 11:18:34 end 2026-09-13 12:10:00; goals (wallclock, home, away, period): 10:52:12 0-1 p1; 11:50:28 1-1 p2; 12:04:50 1-2 p2
+ESPN final regulation (1, 2), 1H (0, 1), header final 1-2
+signal t = 2026-09-13 11:51:04 (kick+5764s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-09-13 11:51:06 px 0.9156 (cost with 0.5c slip 0.9206, fee 0.0037/sh), 31.0 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(2, 0.916, 62.1), (21, 0.99, 31.0), (21, 0.989, 2482.8), (21, 0.985, 5145.8), (23, 0.98, 154.0), (23, 0.98, 25.0)]
+result: win=1; pnl/share = 1 - 0.9206 - 0.0037 = 0.0758; $ = 2.35; holding to closedTime 141 min
+
+====================================================================================================
+ere | ere-psv-gro-2026-08-23 | PSV vs. FC Groningen: O/U 5.5 | type totals line 5.5 | stratum over_lock (lock) | split VAL
+kickoff 2026-08-23 12:30:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-08-23 16:27:07+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-08-23 12:30:52 HT 2026-08-23 13:19:50 2H 2026-08-23 13:37:06 end 2026-08-23 14:25:12; goals (wallclock, home, away, period): 12:39:00 0-1 p1; 12:41:06 1-1 p1; 13:05:39 2-1 p1; 13:18:10 3-1 p1; 13:44:42 4-1 p2; 13:47:19 5-1 p2
+ESPN final regulation (5, 1), 1H (3, 1), header final 5-1
+signal t = 2026-08-23 13:47:55 (kick+4675s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-08-23 13:48:10 px 0.9626 (cost with 0.5c slip 0.9676, fee 0.0016/sh), 51.9 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-19, 0.94, 3.2), (-19, 0.931, 11.0), (-19, 0.93, 10.4), (-18, 0.94, 558.5), (-16, 0.94, 253.5), (-7, 0.95, 10.5), (-7, 0.947, 100.0), (-6, 0.95, 5.0), (-6, 0.95, 5.0), (-4, 0.95, 1.6), (-3, 0.95, 109.6), (-3, 0.96, 50.0), (-1, 0.97, 156.5), (-1, 0.97, 510.2)]
+result: win=1; pnl/share = 1 - 0.9676 - 0.0016 = 0.0308; $ = 1.60; holding to closedTime 159 min
+
+====================================================================================================
+fl1 | fl1-hac-str-2026-11-28 | Le Havre AC vs. RC Strasbourg Alsace: O/U 1.5 | type totals line 1.5 | stratum over_lock (lock) | split TEST
+kickoff 2026-11-28 19:45:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-11-28 22:04:29.150123+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-11-28 19:49:27 HT 2026-11-28 20:40:34 2H 2026-11-28 20:56:49 end 2026-11-28 21:48:13; goals (wallclock, home, away, period): 19:56:15 0-1 p1; 21:09:30 0-2 p2; 21:39:25 0-3 p2; 21:41:06 1-3 p2
+ESPN final regulation (1, 3), 1H (0, 1), header final 1-3
+signal t = 2026-11-28 21:10:06 (kick+5106s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-11-28 21:10:08 px 0.9500 (cost with 0.5c slip 0.9550, fee 0.0021/sh), 52.6 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-19, 0.97, 88.8), (-18, 0.96, 3.3), (-13, 0.95, 93.4), (-13, 0.94, 90.3), (-10, 0.94, 5.2), (-7, 0.94, 5.0), (-6, 0.945, 419.7), (-6, 0.94, 10.0), (-1, 0.953, 10.0), (2, 0.95, 200.0), (6, 0.97, 10.0), (6, 0.95, 200.0), (20, 0.96, 10.0), (24, 0.97, 338.3)]
+result: win=1; pnl/share = 1 - 0.9550 - 0.0021 = 0.0429; $ = 2.26; holding to closedTime 54 min
+
+====================================================================================================
+fl1 | fl1-hac-psg-2026-10-30 | Le Havre AC vs. Paris Saint-Germain FC: O/U 5.5 | type totals line 5.5 | stratum over_lock (lock) | split TEST
+kickoff 2026-10-30 18:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-10-30 20:10:08.003629+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-10-30 18:00:40 HT 2026-10-30 18:48:41 2H 2026-10-30 19:04:21 end 2026-10-30 19:53:39; goals (wallclock, home, away, period): 18:18:23 1-0 p1; 18:26:16 1-1 p1; 18:28:29 1-2 p1; 19:13:44 1-3 p2; 19:20:44 1-4 p2; 19:28:08 1-5 p2
+ESPN final regulation (1, 5), 1H (1, 2), header final 1-5
+signal t = 2026-10-30 19:28:44 (kick+5324s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-10-30 19:28:49 px 0.9600 (cost with 0.5c slip 0.9650, fee 0.0017/sh), 52.1 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-8, 0.99, 11396.0), (4, 0.98, 5102.0), (5, 0.96, 1020.0), (5, 0.96, 30.0), (5, 0.96, 484.0), (7, 0.92, 10.9), (7, 0.94, 43.3), (7, 0.94, 196.4), (7, 0.94, 264.0), (7, 0.93, 10.8), (7, 0.94, 10.6), (7, 0.94, 219.0), (7, 0.94, 10.6), (7, 0.94, 1030.0)]
+result: win=1; pnl/share = 1 - 0.9650 - 0.0017 = 0.0333; $ = 1.73; holding to closedTime 41 min
+
+====================================================================================================
+fl1 | fl1-str-lor-2026-12-05 | RC Strasbourg Alsace vs. FC Lorient: O/U 0.5 | type totals line 0.5 | stratum over_lock (lock) | split TEST
+kickoff 2026-12-05 19:45:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-12-05 21:54:02.087695+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-12-05 19:45:20 HT 2026-12-05 20:30:20 2H 2026-12-05 20:46:05 end 2026-12-05 21:37:15; goals (wallclock, home, away, period): 20:49:25 0-1 p2; 20:58:08 0-2 p2
+ESPN final regulation (0, 2), 1H (0, 0), header final 0-2
+signal t = 2026-12-05 20:50:01 (kick+3901s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-12-05 20:50:21 px 0.9100 (cost with 0.5c slip 0.9150, fee 0.0039/sh), 6.5 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(20, 0.91, 13.0), (33, 0.95, 80.0), (33, 0.95, 19.6), (33, 0.95, 10.0), (35, 0.98, 70.0), (35, 0.955, 109.4), (36, 0.98, 149.6)]
+result: win=1; pnl/share = 1 - 0.9150 - 0.0039 = 0.0811; $ = 0.53; holding to closedTime 64 min
+
+====================================================================================================
+lal | lal-ala-mala-2026-10-23 | Deportivo Alavés vs. Málaga CF: Both Teams to Score | type both_teams_to_score line None | stratum btts_lock (lock) | split TEST
+kickoff 2026-10-23 19:00:00 UTC ; outcomes ["Yes", "No"] ; resolved prices ["1", "0"] ; closedTime 2026-10-23 21:10:09.840472+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-10-23 19:00:41 HT 2026-10-23 19:47:01 2H 2026-10-23 20:03:28 end 2026-10-23 20:53:43; goals (wallclock, home, away, period): 19:44:18 0-1 p1; 20:46:55 1-1 p2
+ESPN final regulation (1, 1), 1H (0, 1), header final 1-1
+signal t = 2026-10-23 20:47:31 (kick+6451s), model p 1.0000, bought outcome index 0 (Yes), limit-fill print at 2026-10-23 20:47:45 px 0.7220 (cost with 0.5c slip 0.7270, fee 0.0099/sh), 9.4 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-16, 0.94, 21.3), (14, 0.722, 18.9), (20, 0.72, 13.9)]
+result: win=1; pnl/share = 1 - 0.7270 - 0.0099 = 0.2630; $ = 2.48; holding to closedTime 22 min
+
+====================================================================================================
+lal | lal-esp-lev-2026-08-16 | RCD Espanyol de Barcelona vs. Levante UD: O/U 2.5 | type totals line 2.5 | stratum over_lock (lock) | split VAL
+kickoff 2026-08-16 17:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-08-16 19:20:48+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-08-16 17:04:15 HT 2026-08-16 17:54:20 2H 2026-08-16 18:10:54 end 2026-08-16 19:00:44; goals (wallclock, home, away, period): 17:08:58 1-0 p1; 17:43:52 2-0 p1; 18:45:38 3-0 p2
+ESPN final regulation (3, 0), 1H (2, 0), header final 3-0
+signal t = 2026-08-16 18:46:14 (kick+6374s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-08-16 18:46:27 px 0.9400 (cost with 0.5c slip 0.9450, fee 0.0026/sh), 53.2 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-17, 0.98, 408.2), (-17, 0.98, 25.5), (-16, 0.98, 25.5), (-14, 0.98, 25.5), (-13, 0.98, 10.2), (-13, 0.98, 408.2), (-11, 0.98, 10.2), (-8, 0.99, 267.5), (-2, 0.99, 707.0), (-2, 0.99, 404.0), (11, 0.965, 51.0), (11, 0.97, 51.0), (13, 0.94, 143.0), (13, 0.95, 96.0)]
+result: win=1; pnl/share = 1 - 0.9450 - 0.0026 = 0.0524; $ = 2.79; holding to closedTime 34 min
+
+====================================================================================================
+lal | lal-bil-rea-2026-12-06 | Athletic Club vs. Real Madrid CF: O/U 1.5 | type totals line 1.5 | stratum over_lock (lock) | split TEST
+kickoff 2026-12-06 15:15:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-12-06 17:28:46.612777+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-12-06 15:16:57 HT 2026-12-06 16:04:54 2H 2026-12-06 16:22:43 end 2026-12-06 17:12:34; goals (wallclock, home, away, period): 16:27:50 1-0 p2; 16:33:11 1-1 p2
+ESPN final regulation (1, 1), 1H (0, 0), header final 1-1
+signal t = 2026-12-06 16:33:47 (kick+4727s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-12-06 16:33:49 px 0.9500 (cost with 0.5c slip 0.9550, fee 0.0021/sh), 20.0 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-19, 0.973, 121.2), (-13, 0.95, 5.1), (-10, 0.96, 104.2), (2, 0.98, 9.2), (2, 0.99, 5.0), (2, 0.95, 40.0), (7, 0.97, 180.4), (7, 0.97, 180.4), (7, 0.97, 20.4), (7, 0.97, 20.4), (8, 0.97, 123.1), (13, 0.982, 390.0)]
+result: win=1; pnl/share = 1 - 0.9550 - 0.0021 = 0.0429; $ = 0.86; holding to closedTime 55 min
+
+====================================================================================================
+lib | lib-cru-bar-2026-05-28 | Cruzeiro EC vs. Barcelona SC: O/U 1.5 | type totals line 1.5 | stratum over_lock (lock) | split VAL
+kickoff 2026-05-29 00:30:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-05-29 04:31:48+00 ; fee rate used 0.03
+ESPN soccer: kickoff 2026-05-29 00:30:40 HT 2026-05-29 01:22:59 2H 2026-05-29 01:39:18 end 2026-05-29 02:28:44; goals (wallclock, home, away, period): 00:35:22 1-0 p1; 01:45:41 2-0 p2; 01:49:15 3-0 p2; 02:05:17 4-0 p2
+ESPN final regulation (4, 0), 1H (1, 0), header final 4-0
+signal t = 2026-05-29 01:46:17 (kick+4577s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-05-29 01:46:29 px 0.8000 (cost with 0.5c slip 0.8050, fee 0.0047/sh), 8.2 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(12, 0.8, 16.3), (29, 0.79, 100.0), (33, 0.82, 251.3), (33, 0.799, 122.0)]
+result: win=1; pnl/share = 1 - 0.8050 - 0.0047 = 0.1903; $ = 1.55; holding to closedTime 165 min
+
+====================================================================================================
+lib | lib-lqu-pal-2026-09-16 | LDU de Quito vs. SE Palmeiras: 1st Half O/U 0.5 | type first_half_totals line 0.5 | stratum 1h_over_lock (lock) | split TEST
+kickoff 2026-09-16 22:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-09-17 02:26:18+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-09-16 22:00:26 HT 2026-09-16 22:48:27 2H 2026-09-16 23:03:30 end 2026-09-16 23:53:35; goals (wallclock, home, away, period): 22:09:37 0-1 p1; 22:14:46 1-1 p1; 23:30:55 1-2 p2; 23:48:21 2-2 p2; 23:50:57 3-2 p2
+ESPN final regulation (3, 2), 1H (1, 1), header final 3-2
+signal t = 2026-09-16 22:10:13 (kick+613s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-09-16 22:10:15 px 0.9600 (cost with 0.5c slip 0.9650, fee 0.0017/sh), 25.0 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-19, 0.98, 150.0), (-6, 0.98, 50.0), (2, 0.96, 50.0), (2, 0.97, 496.4), (2, 0.966, 509.1)]
+result: win=1; pnl/share = 1 - 0.9650 - 0.0017 = 0.0333; $ = 0.83; holding to closedTime 256 min
+
+====================================================================================================
+lib | lib-gua1-cir-2026-05-21 | Deportivo La Guaira FC vs. CS Independiente Rivadavia: O/U 2.5 | type totals line 2.5 | stratum over_lock (lock) | split VAL
+kickoff 2026-05-21 22:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-05-22 02:19:31+00 ; fee rate used 0.03
+ESPN soccer: kickoff 2026-05-21 22:00:08 HT 2026-05-21 22:50:15 2H 2026-05-21 23:05:13 end 2026-05-21 23:57:27; goals (wallclock, home, away, period): 22:19:21 0-1 p1; 22:28:17 1-1 p1; 22:33:43 1-2 p1; 23:19:28 1-3 p2; 23:35:26 1-4 p2; 23:40:01 2-4 p2
+ESPN final regulation (2, 4), 1H (1, 2), header final 2-4
+signal t = 2026-05-21 22:34:19 (kick+2059s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-05-21 22:34:24 px 0.9500 (cost with 0.5c slip 0.9550, fee 0.0013/sh), 50.0 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-16, 0.93, 200.0), (-2, 0.93, 4.3), (5, 0.95, 100.0), (12, 0.95, 7.5), (21, 0.96, 10.0), (26, 0.98, 70.0), (33, 0.99, 214.3)]
+result: win=1; pnl/share = 1 - 0.9550 - 0.0013 = 0.0437; $ = 2.19; holding to closedTime 225 min
+
+====================================================================================================
+mex | mex-tij-san-2026-10-25 | Club Tijuana vs. Club Santos Laguna: O/U 6.5 | type totals line 6.5 | stratum under_near (near) | split TEST
+kickoff 2026-10-26 03:10:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["0", "1"] ; closedTime 2026-10-26 07:20:20.007279+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-10-26 03:18:54 HT 2026-10-26 04:07:07 2H 2026-10-26 04:24:32 end 2026-10-26 05:17:37; goals (wallclock, home, away, period): 03:31:16 1-0 p1; 03:36:19 2-0 p1; 04:45:20 2-1 p2; 04:48:04 3-1 p2; 04:50:40 4-1 p2
+ESPN final regulation (4, 1), 1H (2, 0), header final 4-1
+signal t = 2026-10-26 05:11:13 (kick+7273s), model p 0.9901, bought outcome index 1 (Under), limit-fill print at 2026-10-26 05:11:27 px 0.9548 (cost with 0.5c slip 0.9598, fee 0.0019/sh), 34.0 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(14, 0.955, 68.0), (17, 0.98, 9.4), (17, 0.98, 9.4), (17, 0.98, 9.4), (17, 0.98, 9.4), (17, 0.98, 9.4), (17, 0.98, 9.4), (17, 0.98, 9.4), (19, 0.979, 9.4), (19, 0.979, 9.4), (19, 0.979, 9.4), (19, 0.979, 9.4), (19, 0.979, 9.4), (19, 0.98, 9.4)]
+result: win=1; pnl/share = 1 - 0.9598 - 0.0019 = 0.0382; $ = 1.30; holding to closedTime 129 min
+
+====================================================================================================
+mex | mex-leo-jua-2026-09-27 | Club León FC vs. FC Juárez: O/U 0.5 | type totals line 0.5 | stratum over_lock (lock) | split VAL
+kickoff 2026-09-28 01:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-09-28 05:11:03+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-09-28 01:05:14 HT 2026-09-28 01:54:20 2H 2026-09-28 02:09:36 end 2026-09-28 03:05:13; goals (wallclock, home, away, period): 02:40:11 1-0 p2; 02:57:40 1-1 p2; 03:03:06 2-1 p2
+ESPN final regulation (2, 1), 1H (0, 0), header final 2-1
+signal t = 2026-09-28 02:40:47 (kick+6047s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-09-28 02:40:50 px 0.9600 (cost with 0.5c slip 0.9650, fee 0.0017/sh), 23.8 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-5, 0.968, 339.2), (3, 0.96, 47.6), (7, 0.96, 35.5), (15, 0.91, 5.0), (16, 0.91, 5.0), (16, 0.92, 5.0), (16, 0.92, 27.1), (16, 0.92, 10.0), (16, 0.901, 10.0), (16, 0.911, 344.0), (16, 0.91, 5.0), (16, 0.92, 5.0), (16, 0.9, 11.0), (25, 0.89, 48.0)]
+result: win=1; pnl/share = 1 - 0.9650 - 0.0017 = 0.0333; $ = 0.79; holding to closedTime 150 min
+
+====================================================================================================
+mex | mex-leo-asl-2026-09-12 | Club León FC vs. Atlético San Luis: O/U 0.5 | type totals line 0.5 | stratum over_lock (lock) | split VAL
+kickoff 2026-09-15 01:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-09-15 04:57:43+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-09-15 01:03:24 HT 2026-09-15 01:49:32 2H 2026-09-15 02:05:06 end 2026-09-15 02:55:42; goals (wallclock, home, away, period): 02:08:41 1-0 p2; 02:30:42 2-0 p2
+ESPN final regulation (2, 0), 1H (0, 0), header final 2-0
+signal t = 2026-09-15 02:09:17 (kick+4157s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-09-15 02:09:22 px 0.9600 (cost with 0.5c slip 0.9650, fee 0.0017/sh), 52.1 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(5, 0.96, 232.7), (5, 0.96, 479.0), (10, 0.96, 40.0), (14, 0.986, 935.5)]
+result: win=1; pnl/share = 1 - 0.9650 - 0.0017 = 0.0333; $ = 1.73; holding to closedTime 168 min
+
+====================================================================================================
+mls | mls-tor-nas-2026-09-09 | Toronto FC vs. Nashville SC: O/U 3.5 | type totals line 3.5 | stratum under_near (near) | split VAL
+kickoff 2026-09-09 23:30:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["0", "1"] ; closedTime 2026-09-10 01:54:28+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-09-09 23:40:33 HT 2026-09-10 00:26:37 2H 2026-09-10 00:43:15 end 2026-09-10 01:35:30; goals (wallclock, home, away, period): 23:43:24 0-1 p1; 01:09:37 1-1 p2; 01:30:35 2-1 p2
+ESPN final regulation (2, 1), 1H (0, 1), header final 2-1
+signal t = 2026-09-10 01:30:36 (kick+7236s), model p 0.9925, bought outcome index 1 (Under), limit-fill print at 2026-09-10 01:30:54 px 0.9000 (cost with 0.5c slip 0.9050, fee 0.0043/sh), 37.0 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(18, 0.9, 74.0), (18, 0.9, 50.0)]
+result: win=1; pnl/share = 1 - 0.9050 - 0.0043 = 0.0907; $ = 3.36; holding to closedTime 24 min
+
+====================================================================================================
+mls | mls-clb-mia-2026-09-27 | Columbus Crew vs. Inter Miami CF: O/U 3.5 | type totals line 3.5 | stratum under_near (near) | split VAL
+kickoff 2026-09-27 23:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["0", "1"] ; closedTime 2026-09-28 01:38:50+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-09-27 23:12:46 HT 2026-09-28 00:05:02 2H 2026-09-28 00:24:14 end 2026-09-28 01:21:15; goals (wallclock, home, away, period): 23:40:00 1-0 p1; 23:45:42 1-1 p1; 01:17:00 2-1 p2
+ESPN final regulation (2, 1), 1H (1, 1), header final 2-1
+signal t = 2026-09-28 01:17:35 (kick+8255s), model p 0.9962, bought outcome index 1 (Under), limit-fill print at 2026-09-28 01:17:50 px 0.9500 (cost with 0.5c slip 0.9550, fee 0.0021/sh), 15.0 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(15, 0.95, 30.0), (15, 0.95, 16.4), (27, 0.97, 215.5), (27, 0.97, 300.0), (39, 0.929, 20.0)]
+result: win=1; pnl/share = 1 - 0.9550 - 0.0021 = 0.0429; $ = 0.64; holding to closedTime 21 min
+
+====================================================================================================
+mls | mls-sdg-sje-2026-09-09 | San Diego FC vs. San Jose Earthquakes: O/U 5.5 | type totals line 5.5 | stratum under_near (near) | split VAL
+kickoff 2026-09-10 02:30:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["0", "1"] ; closedTime 2026-09-10 05:00:28+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-09-10 02:40:38 HT 2026-09-10 03:35:03 2H 2026-09-10 03:51:20 end 2026-09-10 04:43:52; goals (wallclock, home, away, period): 02:43:32 0-1 p1; 02:51:50 0-2 p1; 03:14:56 0-3 p1; 03:21:50 1-3 p1; 04:39:23 2-3 p2
+ESPN final regulation (2, 3), 1H (1, 3), header final 2-3
+signal t = 2026-09-10 04:39:01 (kick+7741s), model p 0.9936, bought outcome index 1 (Under), limit-fill print at 2026-09-10 04:39:04 px 0.9200 (cost with 0.5c slip 0.9250, fee 0.0035/sh), 5.0 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(3, 0.92, 10.0), (3, 0.92, 10.0), (3, 0.92, 102.1), (3, 0.93, 87.0), (6, 0.91, 484.0), (6, 0.91, 10.0), (8, 0.901, 477.6), (8, 0.919, 200.0), (8, 0.9, 109.0), (8, 0.9, 489.0), (8, 0.9, 200.0)]
+result: win=1; pnl/share = 1 - 0.9250 - 0.0035 = 0.0715; $ = 0.36; holding to closedTime 21 min
+
+====================================================================================================
+por | por-alv-mor-2026-12-07 | FC Alverca vs. Moreirense FC: 1st Half O/U 1.5 | type first_half_totals line 1.5 | stratum 1h_over_lock (lock) | split TEST
+kickoff 2026-12-07 20:15:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-12-08 00:13:04.974059+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-12-07 20:17:54 HT 2026-12-07 21:04:55 2H 2026-12-07 21:22:39 end 2026-12-07 22:12:07; goals (wallclock, home, away, period): 20:45:23 1-0 p1; 20:53:39 2-0 p1; 21:23:11 3-0 p2; 21:31:21 3-1 p2; 21:51:29 3-2 p2; 21:55:51 4-2 p2
+ESPN final regulation (4, 2), 1H (2, 0), header final 4-2
+signal t = 2026-12-07 20:54:15 (kick+2355s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-12-07 20:54:17 px 0.9000 (cost with 0.5c slip 0.9050, fee 0.0043/sh), 29.0 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-3, 0.93, 14.3), (0, 0.9, 17.0), (2, 0.9, 58.0), (18, 0.91, 16.0), (20, 0.895, 16.0), (33, 0.84, 20.0), (33, 0.84, 20.0), (35, 0.812, 12.3), (39, 0.82, 77.3), (39, 0.818, 39.5)]
+result: win=1; pnl/share = 1 - 0.9050 - 0.0043 = 0.0907; $ = 2.63; holding to closedTime 199 min
+
+====================================================================================================
+por | por-cas-spo-2026-10-30 | Casa Pia AC vs. Sporting CP: O/U 2.5 | type totals line 2.5 | stratum under_near (near) | split TEST
+kickoff 2026-10-30 20:15:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["0", "1"] ; closedTime 2026-10-31 00:14:37.29413+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-10-30 20:17:25 HT 2026-10-30 21:05:05 2H 2026-10-30 21:23:11 end 2026-10-30 22:13:28; goals (wallclock, home, away, period): 20:30:01 0-1 p1; 22:11:29 0-2 p2
+ESPN final regulation (0, 2), 1H (0, 1), header final 0-2
+signal t = 2026-10-30 22:11:32 (kick+6992s), model p 0.9955, bought outcome index 1 (Under), limit-fill print at 2026-10-30 22:11:40 px 0.9630 (cost with 0.5c slip 0.9680, fee 0.0015/sh), 51.9 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(8, 0.963, 130.9), (29, 0.96, 10.4)]
+result: win=1; pnl/share = 1 - 0.9680 - 0.0015 = 0.0305; $ = 1.58; holding to closedTime 123 min
+
+====================================================================================================
+por | por-scb-fam-2026-11-01 | SC Braga vs. FC Famalicão: O/U 2.5 | type totals line 2.5 | stratum over_lock (lock) | split TEST
+kickoff 2026-11-01 20:30:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-11-02 00:20:34.290193+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-11-01 20:29:53 HT 2026-11-01 21:15:04 2H 2026-11-01 21:31:27 end 2026-11-01 22:19:29; goals (wallclock, home, away, period): 21:38:42 1-0 p2; 21:52:58 2-0 p2; 22:13:29 3-0 p2
+ESPN final regulation (3, 0), 1H (0, 0), header final 3-0
+signal t = 2026-11-01 22:14:05 (kick+6245s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-11-01 22:14:10 px 0.9504 (cost with 0.5c slip 0.9554, fee 0.0021/sh), 52.6 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-19, 0.81, 5.1), (-19, 0.81, 360.0), (-16, 0.86, 58.1), (-16, 0.86, 5.7), (-10, 0.86, 10.0), (-10, 0.86, 22.0), (-10, 0.86, 80.0), (-5, 0.86, 80.0), (-5, 0.86, 40.0), (-4, 0.86, 5.8), (-4, 0.86, 18.0), (5, 0.95, 208.0), (11, 0.98, 398.1), (13, 0.99, 68.8)]
+result: win=1; pnl/share = 1 - 0.9554 - 0.0021 = 0.0425; $ = 2.24; holding to closedTime 126 min
+
+====================================================================================================
+sea | sea-sas-fio-2026-11-02 | US Sassuolo Calcio vs. ACF Fiorentina: O/U 3.5 | type totals line 3.5 | stratum over_lock (lock) | split TEST
+kickoff 2026-11-02 17:30:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-11-02 19:40:36.34952+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-11-02 17:30:54 HT 2026-11-02 18:18:36 2H 2026-11-02 18:33:56 end 2026-11-02 19:24:52; goals (wallclock, home, away, period): 17:55:47 1-0 p1; 18:17:07 1-1 p1; 18:38:32 1-2 p2; 18:53:53 2-2 p2; 19:07:16 2-3 p2; 19:21:50 2-4 p2
+ESPN final regulation (2, 4), 1H (1, 1), header final 2-4
+signal t = 2026-11-02 18:54:29 (kick+5069s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-11-02 18:54:30 px 0.8300 (cost with 0.5c slip 0.8350, fee 0.0069/sh), 6.5 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-20, 0.88, 21.2), (-19, 0.88, 22.0), (-19, 0.88, 9.4), (-16, 0.87, 46.0), (-13, 0.91, 40.0), (-13, 0.88, 1708.7), (-13, 0.91, 5.5), (-5, 0.86, 25.0), (-5, 0.86, 50.0), (-5, 0.86, 515.0), (-5, 0.86, 22.3), (-5, 0.86, 77.0), (-5, 0.86, 552.3), (-5, 0.86, 35.0)]
+result: win=1; pnl/share = 1 - 0.8350 - 0.0069 = 0.1581; $ = 1.03; holding to closedTime 46 min
+
+====================================================================================================
+sea | sea-int-nap-2026-09-05 | FC Internazionale Milano vs. SSC Napoli: O/U 4.5 | type totals line 4.5 | stratum over_lock (lock) | split VAL
+kickoff 2026-09-05 16:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-09-05 18:24:21+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-09-05 16:01:05 HT 2026-09-05 16:50:11 2H 2026-09-05 17:06:57 end 2026-09-05 17:58:32; goals (wallclock, home, away, period): 17:11:33 0-1 p2; 17:14:18 0-2 p2; 17:17:50 1-2 p2; 17:43:05 2-2 p2; 17:52:02 3-2 p2
+ESPN final regulation (3, 2), 1H (0, 0), header final 3-2
+signal t = 2026-09-05 17:52:38 (kick+6758s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-09-05 17:52:42 px 0.9500 (cost with 0.5c slip 0.9550, fee 0.0021/sh), 7.0 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-20, 0.957, 2.7), (-17, 0.977, 5.0), (-17, 0.957, 12.3), (-13, 0.978, 35.0), (-10, 0.97, 5.1), (-7, 0.96, 5.2), (-7, 0.968, 5.2), (-2, 0.967, 30.0), (-1, 0.969, 90.5), (4, 0.95, 14.0), (4, 0.95, 7.8), (4, 0.95, 14.0), (4, 0.95, 14.0), (7, 0.968, 24.0)]
+result: win=1; pnl/share = 1 - 0.9550 - 0.0021 = 0.0429; $ = 0.30; holding to closedTime 32 min
+
+====================================================================================================
+sea | sea-juv-mil-2026-09-06 | Juventus FC vs. AC Milan: O/U 0.5 | type totals line 0.5 | stratum over_lock (lock) | split VAL
+kickoff 2026-09-06 18:45:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-09-06 21:01:36+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-09-06 18:45:13 HT 2026-09-06 19:33:14 2H 2026-09-06 19:50:18 end 2026-09-06 20:41:33; goals (wallclock, home, away, period): 20:13:16 0-1 p2; 20:37:01 1-1 p2
+ESPN final regulation (1, 1), 1H (0, 0), header final 1-1
+signal t = 2026-09-06 20:13:52 (kick+5332s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-09-06 20:13:54 px 0.9498 (cost with 0.5c slip 0.9548, fee 0.0022/sh), 52.6 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-18, 0.98, 500.0), (-16, 0.96, 50.0), (-16, 0.96, 182.1), (-13, 0.97, 424.0), (-12, 0.987, 4524.6), (-7, 0.98, 14.3), (-3, 0.983, 2170.6), (2, 0.95, 332.9), (2, 0.97, 5.0), (2, 0.88, 579.3), (2, 0.886, 565.9), (2, 0.95, 509.3), (2, 0.94, 495.3), (2, 0.91, 492.7)]
+result: win=1; pnl/share = 1 - 0.9548 - 0.0022 = 0.0431; $ = 2.27; holding to closedTime 48 min
+
+====================================================================================================
+ucl | ucl-lil-bay-2026-11-25 | Lille OSC vs. FC Bayern München: 1st Half O/U 0.5 | type first_half_totals line 0.5 | stratum 1h_over_lock (lock) | split TEST
+kickoff 2026-11-25 20:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-11-25 22:09:09.795529+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-11-25 20:01:05 HT 2026-11-25 20:46:09 2H 2026-11-25 21:02:22 end 2026-11-25 21:52:17; goals (wallclock, home, away, period): 20:15:15 0-1 p1; 21:18:39 1-1 p2; 21:22:12 2-1 p2
+ESPN final regulation (2, 1), 1H (0, 1), header final 2-1
+signal t = 2026-11-25 20:15:51 (kick+951s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-11-25 20:15:52 px 0.9600 (cost with 0.5c slip 0.9650, fee 0.0017/sh), 52.1 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-9, 0.98, 5.1), (-2, 0.98, 25.0), (1, 0.983, 638.2), (1, 0.96, 178.6), (6, 0.98, 178.6), (12, 0.968, 300.8), (13, 0.97, 105.5)]
+result: win=1; pnl/share = 1 - 0.9650 - 0.0017 = 0.0333; $ = 1.73; holding to closedTime 113 min
+
+====================================================================================================
+ucl | ucl-vil-sf-2026-12-08 | Villarreal CF vs. Sabah FK: O/U 6.5 | type totals line 6.5 | stratum under_near (near) | split TEST
+kickoff 2026-12-08 17:45:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["0", "1"] ; closedTime 2026-12-08 19:57:23.353347+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-12-08 17:45:03 HT 2026-12-08 18:32:19 2H 2026-12-08 18:48:45 end 2026-12-08 19:40:52; goals (wallclock, home, away, period): 17:54:23 1-0 p1; 17:56:59 2-0 p1; 18:12:03 2-1 p1; 19:08:14 2-2 p2; 19:14:13 3-2 p2; 19:38:34 4-2 p2
+ESPN final regulation (4, 2), 1H (2, 1), header final 4-2
+signal t = 2026-12-08 19:38:46 (kick+6826s), model p 0.9962, bought outcome index 1 (Under), limit-fill print at 2026-12-08 19:38:53 px 0.9395 (cost with 0.5c slip 0.9445, fee 0.0026/sh), 6.5 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(7, 0.939, 13.0), (9, 0.94, 89.2), (18, 0.97, 43.3)]
+result: win=1; pnl/share = 1 - 0.9445 - 0.0026 = 0.0529; $ = 0.34; holding to closedTime 19 min
+
+====================================================================================================
+ucl | ucl-rcl-com-2026-11-04 | Racing Club de Lens vs. Como 1907: O/U 5.5 | type totals line 5.5 | stratum over_lock (lock) | split VAL
+kickoff 2026-11-04 20:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-11-04 22:19:38.593375+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-11-04 20:01:52 HT 2026-11-04 20:50:59 2H 2026-11-04 21:06:55 end 2026-11-04 21:55:04; goals (wallclock, home, away, period): 20:08:49 0-1 p1; 20:33:00 0-2 p1; 20:41:29 0-3 p1; 21:08:15 0-4 p2; 21:14:44 0-5 p2; 21:17:57 0-6 p2; 21:23:14 0-7 p2; 21:26:08 1-7 p2; 21:30:47 1-8 p2; 21:52:30 1-9 p2
+ESPN final regulation (1, 9), 1H (0, 3), header final 1-9
+signal t = 2026-11-04 21:18:33 (kick+4713s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-11-04 21:18:34 px 0.9600 (cost with 0.5c slip 0.9650, fee 0.0017/sh), 52.1 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-20, 0.93, 268.8), (-18, 0.93, 150.0), (-18, 0.93, 40.6), (-18, 0.93, 40.6), (-17, 0.93, 90.8), (-17, 0.93, 160.0), (-14, 0.94, 175.0), (-12, 0.94, 531.9), (-12, 0.94, 27.0), (-12, 0.94, 5.3), (-11, 0.96, 104.2), (-9, 0.96, 39.0), (-9, 0.96, 520.8), (-9, 0.96, 39.0)]
+result: win=1; pnl/share = 1 - 0.9650 - 0.0017 = 0.0333; $ = 1.73; holding to closedTime 61 min
+
+====================================================================================================
+uel | uel-cry-hof-2026-11-05 | Crystal Palace FC vs. TSG 1899 Hoffenheim: O/U 1.5 | type totals line 1.5 | stratum over_lock (lock) | split VAL
+kickoff 2026-11-05 17:45:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-11-05 21:40:36.131864+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-11-05 17:46:23 HT 2026-11-05 18:32:36 2H 2026-11-05 18:47:54 end 2026-11-05 19:37:38; goals (wallclock, home, away, period): 17:53:09 0-1 p1; 19:33:48 1-1 p2
+ESPN final regulation (1, 1), 1H (0, 1), header final 1-1
+signal t = 2026-11-05 19:34:24 (kick+6564s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-11-05 19:34:26 px 0.8294 (cost with 0.5c slip 0.8344, fee 0.0069/sh), 23.5 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-18, 0.972, 30.9), (-18, 0.954, 13.5), (-15, 0.974, 10.1), (-12, 0.971, 1.3), (-12, 0.971, 8.8), (-10, 0.971, 10.2), (-4, 0.959, 10.3), (0, 0.87, 53.0), (0, 0.87, 52.1), (0, 0.87, 12.0), (0, 0.87, 5.0), (2, 0.829, 47.0), (2, 0.818, 44.0), (2, 0.87, 10.3)]
+result: win=1; pnl/share = 1 - 0.8344 - 0.0069 = 0.1587; $ = 3.73; holding to closedTime 126 min
+
+====================================================================================================
+uel | uel-bes-hbs-2026-11-26 | Beşiktaş JK vs. MH Hapoel Be'er Sheva: O/U 0.5 | type totals line 0.5 | stratum over_lock (lock) | split VAL
+kickoff 2026-11-26 17:45:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["1", "0"] ; closedTime 2026-11-26 22:17:17.846836+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-11-26 17:45:36 HT 2026-11-26 19:08:06 2H 2026-11-26 19:23:32 end 2026-11-26 20:16:03; goals (wallclock, home, away, period): 19:53:28 1-0 p2; 20:07:52 2-0 p2; 20:11:20 2-1 p2
+ESPN final regulation (2, 1), 1H (0, 0), header final 2-1
+signal t = 2026-11-26 19:54:04 (kick+7744s), model p 1.0000, bought outcome index 0 (Over), limit-fill print at 2026-11-26 19:54:07 px 0.9499 (cost with 0.5c slip 0.9549, fee 0.0022/sh), 52.1 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(-19, 0.94, 104.2), (-18, 0.976, 88.0), (-18, 0.949, 92.6), (-4, 0.97, 309.3), (-3, 0.96, 25.0), (-3, 0.95, 10.5), (-3, 0.95, 103.1), (3, 0.95, 104.2), (12, 0.97, 10.0), (17, 0.98, 15.2), (17, 0.952, 627.8), (18, 0.999, 15402.5), (18, 0.98, 105.9), (18, 0.998, 304.6)]
+result: win=1; pnl/share = 1 - 0.9549 - 0.0022 = 0.0429; $ = 2.24; holding to closedTime 143 min
+
+====================================================================================================
+uel | uel-rso-ut-2026-12-10 | Real Sociedad de Fútbol vs. SC União Torreense: O/U 5.5 | type totals line 5.5 | stratum under_near (near) | split TEST
+kickoff 2026-12-10 20:00:00 UTC ; outcomes ["Over", "Under"] ; resolved prices ["0", "1"] ; closedTime 2026-12-10 23:55:34.752589+00 ; fee rate used 0.05
+ESPN soccer: kickoff 2026-12-10 20:01:03 HT 2026-12-10 20:48:20 2H 2026-12-10 21:03:54 end 2026-12-10 21:53:52; goals (wallclock, home, away, period): 20:43:36 0-1 p1; 21:25:28 0-2 p2; 21:31:02 1-2 p2; 21:33:24 2-2 p2; 21:44:16 3-2 p2
+ESPN final regulation (3, 2), 1H (0, 1), header final 3-2
+signal t = 2026-12-10 21:29:15 (kick+5355s), model p 0.9914, bought outcome index 1 (Under), limit-fill print at 2026-12-10 21:29:18 px 0.9600 (cost with 0.5c slip 0.9650, fee 0.0017/sh), 52.1 shares
+prints on our side (ts rel. signal, effective price, size) within -20..+40 s: [(3, 0.96, 110.0), (12, 0.967, 22.5), (39, 0.975, 190.0)]
+result: win=1; pnl/share = 1 - 0.9650 - 0.0017 = 0.0333; $ = 1.73; holding to closedTime 146 min
+
